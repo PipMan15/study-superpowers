@@ -5,6 +5,7 @@ Hermes plugin shim. Everything you need is below.
 
 ## Ways to contribute
 
+- New to GitHub? Read [ONBOARDING.md](ONBOARDING.md) first.
 - Bug report or idea → open an Issue.
 - Fix a skill or add a new one → **fork + Pull Request**. `main` is protected,
   so direct pushes are rejected for collaborators; every change goes through a PR

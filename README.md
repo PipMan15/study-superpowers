@@ -74,7 +74,8 @@ the skills' own descriptions are enough for skills-aware agents to pick them.
 ## Contributing
 
 Fork, branch, open a Pull Request — see [CONTRIBUTING.md](CONTRIBUTING.md) for
-the skill format and the PR checklist.
+the skill format and the PR checklist. New to GitHub? Start with
+[ONBOARDING.md](ONBOARDING.md).
 
 ## License
 
