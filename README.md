@@ -71,6 +71,11 @@ cp -r skills/* ~/.claude/skills/      # or your agent's skills folder
 The Hermes bootstrap/plugin code (`.hermes-plugin/`) is not needed there;
 the skills' own descriptions are enough for skills-aware agents to pick them.
 
+## Contributing
+
+Fork, branch, open a Pull Request — see [CONTRIBUTING.md](CONTRIBUTING.md) for
+the skill format and the PR checklist.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
