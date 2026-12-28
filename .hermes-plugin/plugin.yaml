@@ -1,0 +1,6 @@
+name: study-superpowers
+version: 0.1.0
+description: Study skills for Hermes Agent - teach, quiz, recall, spaced review, plan
+author: Adam (adamnaemman)
+provides_hooks:
+  - pre_llm_call
