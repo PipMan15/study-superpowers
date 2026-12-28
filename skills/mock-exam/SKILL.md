@@ -3,13 +3,13 @@ name: mock-exam
 description: "Use when testing: run a closed-book exam-style practice test."
 ---
 
-Mock Exam
+# Mock Exam
 
-When to Use
+## When to Use
 
 - "bagi mock exam", "test aku macam exam"
 
-Procedure
+## Procedure
 
 1. Closed book: tell the user not to open their notes. ONE question per
    message; wait for the answer.
@@ -20,7 +20,7 @@ Procedure
    and set the next review date (spaced-review).
 5. Never answer for the user. "Tak tahu" counts as wrong.
 
-Rules
+## Rules
 
 - One question per message.
 - Mark honestly and briefly.
