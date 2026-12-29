@@ -25,11 +25,12 @@ just follow it.
 - `spaced-review`   — repeat at 1/3/7/14/30 days, interleaved with other topics
 - `feynman`         — make the user explain it back in their own words
 - `error-log`       — record every mistake and bring it back in review
+- `mock-exam`       — run a closed-book exam-style practice test
 
 ## Order of a Study Session
 
 plan -> notebook (read the sources) -> teach-from-zero -> active-recall ->
-feynman -> error-log -> spaced-review
+feynman -> mock-exam -> error-log -> spaced-review
 
 Not every session needs every step. A teaching session is teach-from-zero
 then active-recall; a revision session is spaced-review then error-log.

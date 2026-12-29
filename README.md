@@ -20,7 +20,7 @@ Cursor, …) can use them by copying `skills/` into their skills folder.
 | `spaced-review` | Review at 1 / 3 / 7 / 14 / 30 days, interleaved |
 | `feynman` | Student explains it back in their own words |
 | `error-log` | Every mistake logged and brought back in review |
-| `mock-exam` | Make a mock exam |
+| `mock-exam` | Run a closed-book exam-style practice test |
 
 ## Study notebook layout
 
