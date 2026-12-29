@@ -2,7 +2,7 @@
 
 **Sprint:** S1 · **Task:** 1.4 — probe `on_skill_lifecycle`, quiz block out,
 `inject_message` answer in · **Phase:** Plan · **Status:** REVIEW
-**Branch:** `task/1.4-bridge-probe` · **PR:** (dibuka selepas commit ini)
+**Branch:** `task/1.4-bridge-probe` · **PR:** https://github.com/adamnaemman/study-superpowers/pull/11
 
 ## 1. Design (before building)
 
