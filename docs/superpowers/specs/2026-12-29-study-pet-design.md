@@ -51,8 +51,9 @@ session a face — something that follows progress and is there to come back to.
    gives the next question.
 4. **Mood** — correct answers make the pet happy, wrong answers sad; the mood
    is visible in how the pet looks.
-5. **Sleep** — with no study session for several days the pet is asleep the
-   next time it is seen; a new study session wakes it.
+5. **Sleep and presence** — the pet lives on the desktop all the time (a
+   resident window with a tray icon). With no study session for 3 days it is
+   visibly asleep on screen; a new study session wakes it.
 6. **Launch** — by the end of sprint 14: a tagged release, README install
    steps verified on a clean install, and a short demo.
 
@@ -130,8 +131,10 @@ the pet is the presentation and input surface.
 1. **Pet app** (winning stack from sprint 1)
    - Always-on-top, transparent, frameless window, draggable, does not steal
      focus on show.
-   - States: asleep, waking, idle, happy, sad (thinking/quiz is the speech
-     bubble state). One simple sprite / animation per state.
+   - **Resident**: runs the whole time the desktop is on, with a tray icon
+     (show/hide, quit); starts with Windows.
+   - States: asleep (shown on screen), waking, idle, happy, sad (thinking/quiz
+     is the speech bubble state). One simple sprite / animation per state.
    - Speech bubble: question text + four buttons (a–d); a way to dismiss.
    - Talks to the bridge: reads current state/quiz, posts clicks.
 2. **Bridge in the plugin** (`.hermes-plugin/`, Python)
@@ -148,9 +151,27 @@ the pet is the presentation and input surface.
        start of the next study session.
 3. **Skill change** (`skills/active-recall/SKILL.md`)
    - When the plugin tells the agent the pet is listening, `active-recall`
-     emits the quiz block alongside its normal marking flow. Without that
-     note, nothing changes.
+     emits the quiz block alongside its normal marking flow, and **every
+     question becomes a 4-option MCQ** — the agent writes the question, the
+     four options (a–d) and three plausible distractors itself. Without that
+     note, nothing changes: questions stay open-ended as today.
 4. **Docs**: README section for the pet, install and run steps.
+
+### Behaviour the draft left open (builder's calls — check these)
+
+- **No stuck session.** If the pet is not connected, the bubble is dismissed,
+  the pet crashes, or the user simply types an answer in chat, the question is
+  (re)delivered as plain chat text. Dismiss = hide the bubble, the question
+  goes back to chat. A chat-typed answer always counts — fail-open holds.
+- **One pet, one owner session.** The pet belongs to the most recent study
+  session. A newer study session takes over; a pending question from the old
+  one falls back to chat. Other sessions ignore the pet.
+- **What counts as a study session:** loading any study-superpowers skill
+  (`on_skill_lifecycle`). A study day = at least one such load. The streak is
+  stored in the state file but not displayed anywhere in M1.
+- **Mood source:** on a pet click, mood follows the answer key in the quiz
+  block (immediate reaction); on a chat-typed answer, the plugin updates mood
+  from the agent's marking.
 
 ### Milestone sketch across sprints (task-level plan comes later)
 
