@@ -7,6 +7,26 @@ in `docs/superpowers/plans/2026-12-29-study-pet-plan.md`.
 The plan is fixed and small. Do **one task at a time**, follow the loop below,
 and leave the paper trail the reviewer reads.
 
+## 0. Start Hermes in this folder
+
+Hermes loads this file from its working directory — the folder you are in
+when you run `hermes` (the CLI uses the launch directory, not `terminal.cwd`).
+Inside the repo any subfolder works (the git-root AGENTS.md is loaded), but
+starting from your home folder loads nothing.
+
+```powershell
+cd <path-to-your-clone>\study-superpowers
+hermes
+```
+
+PowerShell shortcut — add once to `$PROFILE` (`notepad $PROFILE`):
+
+```powershell
+function studypet { Set-Location '<path-to-your-clone>\study-superpowers'; hermes @args }
+```
+
+then type `studypet` in any new PowerShell window.
+
 ## 1. Find your task
 
 - **Step-by-step guide for your task:** `docs/superpowers/guides/<task-id>.md`
