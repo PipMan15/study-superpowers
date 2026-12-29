@@ -114,6 +114,11 @@ data = {
     "dod": DOD,
 }
 
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guides import GUIDES
+data["guides"] = GUIDES
+
 PIX = """
 <svg class="mascot" width="58" height="58" viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="58" height="58" rx="14" fill="#EEF0FE"/>
@@ -222,6 +227,34 @@ HTML = """<!doctype html>
   .dl { font-family: 'Space Mono', Consolas, monospace; font-size: 7.5px; color: #8A91A0; }
   .di.on .dl { color: #15803D; }
   .empty { height: 30px; text-align: center; color: #C2C8D4; font-size: 13px; padding-top: 4px; }
+  /* task detail page */
+  #view-task { display: flex; justify-content: center; }
+  .detail { width: 100%; max-width: 860px; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 18px; padding: 22px 26px 22px; }
+  .dtop { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .crumb { font-family: 'Space Mono', Consolas, monospace; font-size: 10.5px; color: #8A91A0; letter-spacing: 0.6px; text-transform: uppercase; }
+  .dtop .st { margin-left: auto; }
+  .dkicker { font-family: 'Space Mono', Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: #A3A9B8; margin-bottom: 4px; }
+  .dtitle { font-size: 24px; font-weight: 800; line-height: 1.22; letter-spacing: -0.4px; margin: 0 0 8px; color: #1B1F2A; }
+  .dgoal { font-size: 13px; color: #6A7286; line-height: 1.45; margin-bottom: 14px; }
+  .dgoal b { color: #3A4152; font-weight: 700; }
+  .dwhat { font-size: 13.5px; line-height: 1.5; color: #2C3242; background: #F8F6F1; border: 1px solid #EDE8DF; border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+  .dsec { font-family: 'Space Mono', Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.6px; color: #A3A9B8; margin: 0 0 6px; }
+  .steps { list-style: none; margin: 0 0 16px; padding: 0; }
+  .step { display: flex; gap: 10px; align-items: flex-start; border-bottom: 1px solid #F0ECE4; padding: 9px 0; }
+  .step:last-child { border-bottom: 0; }
+  .step .sb { border: 0; background: transparent; padding: 0; cursor: pointer; flex: none; margin-top: 1px; }
+  .step .num { font-family: 'Space Mono', Consolas, monospace; font-size: 11px; font-weight: 700; color: #4F46E5; width: 20px; text-align: right; flex: none; padding-top: 1px; }
+  .sbody { flex: 1; min-width: 0; }
+  .stx { font-size: 13px; line-height: 1.5; color: #2C3242; }
+  .step.on .stx { color: #9AA1B1; text-decoration: line-through; }
+  .cmd { font-family: 'Space Mono', Consolas, monospace; font-size: 11px; background: #F3F1EC; border-radius: 6px; padding: 5px 8px; margin-top: 4px; color: #2C3242; white-space: pre-wrap; word-break: break-word; }
+  .callout { background: #FEF9E7; border: 1px solid #F2D183; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: #6B4A0B; margin-bottom: 12px; }
+  .callout b { font-weight: 700; }
+  .dodline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .dodlbl { font-family: 'Space Mono', Consolas, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 1px; color: #A3A9B8; margin-right: 2px; }
+  .dodchip { font-family: 'Space Mono', Consolas, monospace; font-size: 9px; color: #6A7286; background: #F1EFEA; border-radius: 999px; padding: 3px 8px; }
+  .stx code, .dwhat code { font-family: 'Space Mono', Consolas, monospace; font-size: 11.5px; background: #F1EFEA; border-radius: 4px; padding: 1px 4px; color: #3A2E6E; }
+  .task, .fcard { cursor: pointer; }
   .foot { margin-top: 16px; font-family: 'Space Mono', Consolas, monospace; font-size: 9.5px; color: #A3A9B8; }
   .foot b { color: #6A7286; font-weight: 700; }
   .chk { display: inline-block; }
@@ -270,7 +303,7 @@ HTML = """<!doctype html>
     <button class="ghost" id="reset" title="Clear all statuses and checkboxes">Reset progress</button>
   </div>
 
-  <div class="legend" id="legend"><span class="hint">Click a TO DO chip to cycle TODO → DOING → REVIEW → DONE · in Sprint Flow tick the DoD boxes</span></div>
+  <div class="legend" id="legend"></div>
 
   <div id="view-board">
     <div class="rail" id="rail"></div>
@@ -279,6 +312,7 @@ HTML = """<!doctype html>
   <div id="view-flow" hidden>
     <section class="rows" id="rows"></section>
   </div>
+  <div id="view-task" hidden></div>
 
   <div class="foot">PLAN · docs/superpowers/plans/2026-12-29-study-pet-plan.md &nbsp;·&nbsp; DESIGN · docs/superpowers/specs/2026-12-29-study-pet-design.md &nbsp;·&nbsp; progress is saved in this browser (localStorage)</div>
 </div>
@@ -290,9 +324,10 @@ const ORDER = ["todo", "doing", "review", "done"];
 const LABEL = { todo: "TO DO", doing: "DOING", review: "REVIEW", done: "DONE" };
 let ST = {};
 try { ST = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { ST = {}; }
-function ts(id) { const t = ST[id] || (ST[id] = { status: "todo", dod: {} }); if (!t.dod) t.dod = {}; return t; }
+function ts(id) { const t = ST[id] || (ST[id] = { status: "todo", dod: {} }); if (!t.dod) t.dod = {}; if (!t.steps) t.steps = {}; return t; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[c])); }
+function md(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"); }
 const byId = {}; DATA.tasks.forEach(t => byId[t.id] = t);
 const bySprint = {}; DATA.tasks.forEach(t => { (bySprint[t.sprint] = bySprint[t.sprint] || []).push(t); });
 
@@ -314,8 +349,8 @@ function renderBoard() {
     const doneN = ts_.filter(t => ts(t.id).status === "done").length;
     const rows = ts_.map(t => {
       const c = DATA.phaseColor[t.phase]; const s = ts(t.id).status;
-      return `<div class="task${s === "done" ? " is-done" : ""}">
-        <div class="bar" style="background:${c}"></div>
+      return `<div class="task${s === "done" ? " is-done" : ""}" data-id="${t.id}">
+              <div class="bar" style="background:${c}"></div>
         <div class="tbody">
           <div class="trow"><span class="tmeta" style="color:${c}">${t.id} · ${t.phase.toUpperCase()}</span>${statusChip(t.id)}</div>
           <div class="tt">${esc(t.text)}</div>
@@ -382,10 +417,67 @@ function updateProgress() {
 function renderLegend() {
   const items = DATA.phases.map(p => `<span class="lg" style="color:${DATA.phaseColor[p]};background:${DATA.phaseColor[p]}1A">${p}</span>`).join("");
   const ms = `<span class="lg" style="color:#92400E;background:#FEF3C7">Milestone</span>`;
-  document.getElementById("legend").innerHTML = items + ms + '<span class="hint">Click a TO DO chip to cycle TODO → DOING → REVIEW → DONE · in Sprint Flow tick the DoD boxes</span>';
+  document.getElementById("legend").innerHTML = items + ms + '<span class="hint">Click a task card for its step-by-step guide · click the status chip to cycle TO DO → DOING → REVIEW → DONE</span>';
 }
 
 function renderAll() { renderRail(); renderBoard(); renderFlow(); updateProgress(); }
+
+let view = "board";      // board | flow | task
+let lastList = "board";
+let currentTask = null;
+
+function showView(v) {
+  view = v;
+  document.getElementById("view-board").hidden = v !== "board";
+  document.getElementById("view-flow").hidden = v !== "flow";
+  document.getElementById("view-task").hidden = v !== "task";
+  if (v === "board" || v === "flow") lastList = v;
+  const tabView = v === "task" ? lastList : v;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === tabView));
+}
+
+function renderTask(id) {
+  const t = byId[id]; if (!t) return;
+  const sp = DATA.sprints[t.sprint - 1];
+  const g = (DATA.guides || {})[id] || {};
+  const s = ts(id);
+  const steps = (g.steps || []);
+  const stepsHtml = steps.map((raw, i) => {
+    const st = (typeof raw === "string") ? { t: raw } : raw;
+    const on = !!(s.steps && s.steps[i]);
+    return `<li class="step${on ? " on" : ""}">
+      <button class="sb" data-act="step" data-id="${id}" data-i="${i}" aria-pressed="${on}" title="Tick this step"><span class="cb">${on ? "✓" : ""}</span></button>
+      <span class="num">${i + 1}.</span>
+      <div class="sbody"><div class="stx">${md(st.t)}</div>${st.cmd ? `<div class="cmd">${esc(st.cmd)}</div>` : ""}</div>
+    </li>`;
+  }).join("");
+  const dod = (DATA.dod[t.phase] || []).map(k => `<span class="dodchip">${k}</span>`).join("");
+  document.getElementById("view-task").innerHTML = `<div class="detail">
+    <div class="dtop">
+      <button class="ghost" data-act="back">← Back to ${lastList === "flow" ? "Sprint Flow" : "Board"}</button>
+      <span class="crumb">S${t.sprint} · ${sp.dates}</span>
+      ${statusChip(id)}
+    </div>
+    <div class="dkicker">TASK ${t.id} · ${t.phase.toUpperCase()}</div>
+    <h2 class="dtitle">${esc(t.text)}</h2>
+    <div class="dgoal"><b>Sprint goal</b> — ${esc(sp.goal)}</div>
+    ${g.what ? `<div class="dwhat">${md(g.what)}</div>` : ""}
+    <div class="dsec">STEP BY STEP</div>
+    <ol class="steps">${stepsHtml || '<li class="step"><div class="sbody"><div class="stx">Tiada panduan lagi untuk task ni.</div></div></li>'}</ol>
+    <div class="callout"><b>Done when</b> · ${esc(sp.done)}</div>
+    <div class="dodline"><span class="dodlbl">DoD</span>${dod}</div>
+  </div>`;
+}
+
+function route() {
+  const h = location.hash.replace(/^#/, "");
+  if (h.indexOf("task-") === 0) {
+    const id = h.slice(5);
+    if (byId[id]) { currentTask = id; renderTask(id); showView("task"); return; }
+  }
+  currentTask = null;
+  if (h === "flow") showView("flow"); else showView("board");
+}
 
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]");
@@ -393,10 +485,16 @@ document.addEventListener("click", e => {
     const act = el.dataset.act, id = el.dataset.id;
     if (act === "status") {
       const t = ts(id); t.status = ORDER[(ORDER.indexOf(t.status) + 1) % ORDER.length]; save();
-      renderAll();
+      renderAll(); if (view === "task" && currentTask) renderTask(currentTask);
       const b = document.querySelector(`[data-act="status"][data-id="${id}"]`); if (b) b.focus();
     } else if (act === "dod") {
       const t = ts(id); t.dod[el.dataset.k] = !t.dod[el.dataset.k]; save(); renderAll();
+    } else if (act === "step") {
+      const t = ts(id); const i = el.dataset.i; t.steps[i] = !t.steps[i]; save();
+      renderTask(id);
+      const nb = document.querySelector(`[data-act="step"][data-id="${id}"][data-i="${i}"]`); if (nb) nb.focus();
+    } else if (act === "back") {
+      location.hash = lastList;
     } else if (act === "jump") {
       const sp = el.dataset.sprint;
       const target = (document.getElementById("view-flow").hidden ? document.getElementById("board") : document.getElementById("rows"))
@@ -405,21 +503,22 @@ document.addEventListener("click", e => {
     }
     return;
   }
-  const tab = e.target.closest("[data-view]");
-  if (tab) {
-    const v = tab.dataset.view;
-    document.getElementById("view-board").hidden = v !== "board";
-    document.getElementById("view-flow").hidden = v !== "flow";
-    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
-    return;
+  const card = e.target.closest("[data-id]");
+  if (card && (card.classList.contains("task") || card.classList.contains("fcard"))) {
+    location.hash = "task-" + card.dataset.id; return;
   }
+  const tab = e.target.closest("[data-view]");
+  if (tab) { location.hash = tab.dataset.view; return; }
   if (e.target.id === "reset") {
-    if (confirm("Reset all statuses and DoD checkboxes?")) { ST = {}; save(); renderAll(); }
+    if (confirm("Reset all statuses, DoD checkboxes and step ticks?")) { ST = {}; save(); renderAll(); if (view === "task") renderTask(currentTask); }
   }
 });
 
+window.addEventListener("hashchange", route);
+
 renderLegend();
 renderAll();
+route();
 </script>
 </body>
 </html>
