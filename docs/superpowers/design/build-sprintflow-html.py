@@ -80,6 +80,15 @@ SPRINT = {
     14: ("v0.2.0 tagged and released.", "LAUNCH · v0.2.0"),
 }
 
+DOD = {
+    "Plan": ["notes", "decision"],
+    "Design": ["spec", "ok"],
+    "Develop": ["code", "test", "commit"],
+    "Test": ["passes"],
+    "Review": ["reviewed"],
+    "Launch": ["tag", "notes"],
+}
+
 LEGEND = [("Plan", "#4F46E5", "#EEF0FE"), ("Design", "#0891B2", "#E0F5FA"),
           ("Develop", "#16A34A", "#E6F5EC"), ("Test", "#D97706", "#FDF1DF"),
           ("Review", "#7C3AED", "#F1EAFE"), ("Launch", "#DC2626", "#FDE8E8")]
@@ -124,9 +133,14 @@ for i in range(1, 15):
         col, tint = PHASE[ph]
         items = by_phase.get(ph, [])
         if items:
+            dod = ''.join(
+                f'<span class="di"><span class="cb"></span><span class="dl">{d}</span></span>'
+                for d in DOD[ph])
             body = ''.join(
-                f'<div class="task"><div class="tm" style="color:{col}">{tid}</div>'
-                f'<div class="tx">{html.escape(text)}</div></div>' for tid, text in items)
+                f'<div class="task"><div class="trow"><div class="tm" style="color:{col}">{tid}</div>'
+                f'<div class="st">TO DO</div></div>'
+                f'<div class="tx">{html.escape(text)}</div>'
+                f'<div class="dod">{dod}</div></div>' for tid, text in items)
         else:
             body = '<div class="empty">—</div>'
         stages.append(
@@ -167,7 +181,7 @@ HTML = f"""<!doctype html>
   .hint {{ font-size:11.5px; color:#8A91A0; }}
   .rows {{ display:flex; flex-direction:column; gap:10px; }}
   .row {{ display:flex; gap:14px; align-items:stretch; background:#FFFFFF; border:1px solid #E6E1D8; border-radius:16px; padding:12px 14px; }}
-  .lead {{ width:290px; flex:none; }}
+  .lead {{ width:262px; flex:none; }}
   .lead-top {{ display:flex; align-items:baseline; gap:8px; }}
   .sid {{ font-family:'Space Mono', monospace; font-size:21px; font-weight:700; color:#1B1F2A; }}
   .sdate {{ font-family:'Space Mono', monospace; font-size:10.5px; color:#8A91A0; }}
@@ -179,8 +193,14 @@ HTML = f"""<!doctype html>
   .ch {{ margin-bottom:6px; }}
   .chip {{ font-family:'Space Mono', monospace; font-size:9px; font-weight:700; letter-spacing:1px; padding:3px 8px; border-radius:999px; }}
   .task {{ border:1px solid #EDE8DF; border-radius:8px; padding:5px 7px; margin-bottom:5px; background:#FCFBF8; }}
-  .tm {{ font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; margin-bottom:1px; }}
+  .trow {{ display:flex; justify-content:space-between; align-items:center; margin-bottom:2px; }}
+  .tm {{ font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; }}
+  .st {{ font-family:'Space Mono', monospace; font-size:7.5px; font-weight:700; letter-spacing:0.6px; color:#7A8194; background:#EEF0F4; padding:2px 6px; border-radius:999px; }}
   .tx {{ font-size:10.5px; line-height:1.3; color:#2C3242; }}
+  .dod {{ display:flex; gap:8px; margin-top:5px; }}
+  .di {{ display:flex; align-items:center; gap:3px; }}
+  .cb {{ display:inline-block; width:8px; height:8px; border:1px solid #B4BAC8; border-radius:2px; }}
+  .dl {{ font-family:'Space Mono', monospace; font-size:7.5px; color:#8A91A0; }}
   .empty {{ height:30px; text-align:center; color:#C2C8D4; font-size:13px; padding-top:4px; }}
   .foot {{ margin-top:14px; font-family:'Space Mono', monospace; font-size:9.5px; color:#A3A9B8; }}
 </style></head>
