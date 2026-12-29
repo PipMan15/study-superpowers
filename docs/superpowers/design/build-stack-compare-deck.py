@@ -148,9 +148,41 @@ for i, (name, sub, bullets, status, stc) in enumerate(cands):
     text(x + 18, 420, 232, 20, status, 9.5, stc, bold=True, font=MONO)
 add("slide.notes", {"text": "PySide6 numbers are measured (spike 1.1: README + report). Wails/Flutter are expectations only — to be filled by their spikes.", "index": 2})
 
+# slide 4 — existing projects (prior art)
+add("slide.new", {"layout": "blank"})
+kicker("CONTOH PROJEK", "04")
+title("Contoh projek sedia ada")
+text(56, 96, 848, 22, "Desktop pet yang dah wujud — apa yang mereka guna", 12.5, MUTED)
+examples = [
+    ("BongoCat", "Tauri · Rust + web", "github.com/ayangweb/BongoCat",
+     "★ 25.4k · Apache-2.0\nLive2D cat ikut tetikus & kekunci\nWindows + macOS, jalan offline\nBawa model Live2D sendiri",
+     "RELEVAN: webview (Tauri) cukup untuk pet Live2D"),
+    ("KuroCat (qianyiai)", "Tauri v2 · Rust", "github.com/qianyiai/KuroCat",
+     "★ 3.8k · MIT\n3D/2D typing cat + AI companion\nBubble atas kepala: progress agent\nMCP server + OBS overlay",
+     "RELEVAN: bubble + panel agent = pattern Study Pet"),
+    ("KuroCat (chanke17)", "Win32 C++17 · Swift · GTK3", "github.com/chanke17/KuroCat",
+     "★ 1.2k · MIT\n448 KB – 2.1 MB, tiada Electron/Tauri\nOBS transparent overlay\n143+ skin · 11 plugin",
+     "RELEVAN: native boleh ≤ 2 MB (Win32 C++)"),
+]
+for i, (name, sub, link, bullets, rel) in enumerate(examples):
+    x = 56 + i * 290
+    rect(x, 122, 268, 316, fill=CARD, line=EDGE)
+    text(x + 18, 138, 232, 30, name, 19, INK, bold=True)
+    text(x + 18, 170, 232, 20, sub, 10, MUTED, font=MONO)
+    text(x + 18, 190, 232, 18, link, 8.4, FAINT, font=MONO)
+    text(x + 18, 220, 236, 130, bullets, 10.8, INK, para={"spaceAfter": 4, "lineSpacing": 1.12})
+    add("format.bullets", {"on": True, "char": "•", "color": INDIGO, "size": 90})
+    text(x + 18, 386, 232, 36, rel, 9.5, INDIGO, bold=True, font=MONO)
+text(56, 452, 848, 40,
+     "Tauri = webview stack (keluarga Wails): BongoCat & KuroCat buktikan UI web boleh jadi pet. "
+     "KuroCat native = bukti app natif boleh ≤ 2 MB.",
+     11, MUTED)
+footer("Contoh = bukti kualitatif, bukan ukuran spike kita · sumber: README GitHub (Dec 2026)")
+add("slide.notes", {"text": "Prior art only: proves desktop pets are a solved shape with webview (Tauri ~ Wails) and native stacks. These are NOT candidates in the table; the decision still comes from the 1.1-1.3 spikes.", "index": 3})
+
 # slide 4 — comparison table
 add("slide.new", {"layout": "blank"})
-kicker("PERBANDINGAN", "04")
+kicker("PERBANDINGAN", "05")
 title("Jadual perbandingan — draft v0")
 rows = [
     ["Kriteria", "PySide6", "Wails", "Flutter"],
@@ -188,11 +220,11 @@ add("format.size", {"size": 12})
 add("table.cellFill", {"color": "#EEF0FE",
                        "cells": [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1]]})
 footer("belum = belum diukur dalam spike, bukan gagal · angka PySide6: spike 1.1 (0.84 s · 238 MB PySide6-Essentials)")
-add("slide.notes", {"text": "Rows to re-measure in 1.2 / 1.3: time to first window and install size. 'belum' = not measured yet, not failed.", "index": 3})
+add("slide.notes", {"text": "Rows to re-measure in 1.2 / 1.3: time to first window and install size. 'belum' = not measured yet, not failed.", "index": 4})
 
 # slide 5 — decision rule
 add("slide.new", {"layout": "blank"})
-kicker("PERATURAN KEPUTUSAN", "05")
+kicker("PERATURAN KEPUTUSAN", "06")
 title("Peraturan keputusan", y=58)
 text(56, 122, 848, 110, "Pilih calon paling ringan yang lulus acceptance spike.", 30, INK, bold=True)
 text(56, 218, 848, 24, "Lulus = ketiga-tiga ini:", 13, MUTED)
@@ -204,11 +236,11 @@ for i, a in enumerate(acc):
 text(56, 340, 848, 24, "Kalau dua calon lulus → yang paling ringan menang. Kalau saiz seri → toolchain paling senang.", 13, INK)
 text(56, 384, 848, 60, "Peraturan ditulis sebelum spike: keputusan ikut ukuran, bukan ikut selera.", 12, FAINT, italic=True)
 footer("Rujuk: plan 2026-12-29-study-pet-plan.md · task 1.5")
-add("slide.notes", {"text": "Decision rule from the plan task 1.5: the lightest candidate that passes the acceptance spike.", "index": 4})
+add("slide.notes", {"text": "Decision rule from the plan task 1.5: the lightest candidate that passes the acceptance spike.", "index": 5})
 
 # slide 6 — status & next steps
 add("slide.new", {"layout": "blank"})
-kicker("STATUS", "06")
+kicker("STATUS", "07")
 title("Status & langkah seterusnya")
 steps = [
     ("1.1", "PySide6", "Siap — 0.84 s · 238 MB (Essentials)", GREEN),
@@ -223,7 +255,7 @@ for i, (tid, name, note, col) in enumerate(steps):
     text(124, y + 14, 200, 26, name, 16, INK, bold=True)
     text(330, y + 16, 560, 24, note, 12, col)
 footer("Draft v0 · 'dijangka' & 'risiko' dalam jadual akan diganti dengan angka spike sebenar")
-add("slide.notes", {"text": "Next: run 1.2 Wails and 1.3 Flutter, then update this table with real numbers and write the stack-decision doc.", "index": 5})
+add("slide.notes", {"text": "Next: run 1.2 Wails and 1.3 Flutter, then update this table with real numbers and write the stack-decision doc.", "index": 6})
 
 out = "deck.cmds"
 with open(out, "w", encoding="utf-8", newline="\n") as f:
