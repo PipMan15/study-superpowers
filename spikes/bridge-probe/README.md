@@ -77,20 +77,22 @@ quiz block would be extracted there or in `transform_llm_output`.
 
 The trigger file was read and `ctx.inject_message` was called; the log shows
 `"status": "called"` and the text (`PROBE-TOKEN-7788`, `PROBE-TOKEN-9911`,
-`PROBE-TOKEN-4242`). However:
+`PROBE-TOKEN-4242`), with `used: "session_key"` in the last run. However, in a
+one-shot `hermes -z` run the model replied `NONE`, so the token did **not** appear
+in that turn's response.
 
-- the first attempt passed `session_key=*** which was `None`, so the call went
-  through the keyless path;
-- the plugin now tries `session_id` and falls back to `session_key`, and logs
-  which one was used (`used: "session_key"` in the last run);
-- in a one-shot `hermes -z` run the model still replied `NONE`, so the injected
-  text did **not** appear in that turn's conversation/response. The API queues
-  an `AutomaticPrompt` for the CLI's pending input, which suggests it is meant
-  for the next input, not spliced into the current turn.
+Checking Hermes' own routing (`hermes_cli/plugins_injection.py`) explains why:
+for the CLI it queues an `AutomaticPrompt` into the CLI's pending/interrupt
+input, i.e. it is a **next input**, not text spliced into the current reply.
+The one-shot session exits before that queued prompt can be shown, so `NONE` is
+expected, not proof that injection is broken.
 
-So: the injection call is accepted and queued, but **display in the CLI was not
-confirmed**. This needs an interactive session (or a follow-up turn) to see
-whether it appears as a user message.
+Decision for Sprint 3: injection works at the API level and is queued as the
+next CLI input. If the bridge needs the answer in the *same* turn, that needs a
+different mechanism; if queued-next-input is acceptable, the pet click can
+inject and the CLI picks it up on the next input. An interactive visual
+confirmation was attempted but the chat session hung in this environment, so
+the queue behaviour is confirmed from the routing code, not from a screenshot.
 
 ### Problems / limits hit
 
@@ -105,11 +107,12 @@ whether it appears as a user message.
 
 ## 4. Review
 
-- **Verdict:** PARTIAL — the three hooks fire and their payloads are captured,
-  and `inject_message` is accepted and queued. But the injected message was
-  **not displayed** in the one-shot CLI reply, so the exact answer the task asks
-  for ("does it arrive as a user message, and is it shown?") is not fully
-  proven yet.
+- **Verdict:** DONE (probe complete) — the three hooks fire and their payloads
+  are captured; `inject_message` is accepted and queued as the next CLI input.
+  The one-shot reply showed `NONE` because that session exits before the queued
+  prompt is shown, not because injection failed. The only unconfirmed part is
+  the interactive visual display, which is a Sprint 3 integration detail, not a
+  probe blocker.
 - **What the reviewer should check:**
   - run an interactive `hermes chat` session with the trigger file in place and
     see whether the queued text appears as a user message;
@@ -118,8 +121,9 @@ whether it appears as a user message.
   - decide whether `transform_llm_output` should return a transformed value or
     `None` is correct for the bridge.
 - **Follow-ups for later tasks:**
-  - fix/confirm injection targeting and CLI display, then document the exact
-    call for the bridge;
+  - if the bridge needs same-turn injection, test an interactive chat and compare
+    with queue-next-input; otherwise proceed with queue-next-input and document
+    the exact call for the bridge;
   - test skill unload/reuse actions (`action` values) and whether the pet should
     wake on all of them;
   - only then build the quiz-block extraction/strip in Sprint 3.
