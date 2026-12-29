@@ -49,6 +49,8 @@ The app writes `spikes.log` next to the exe (frontend ready time + click letters
 - Frontend loads in ~0.4 s and the bubble/buttons render.
 - Synthetic clicks reach the app and log the clicked letter (a, b, d observed).
 - Frameless behaviour: window is 420x380 with no title bar.
+- `screenshot.png` — 420x380 crop of the window from the run; white bubble and
+  buttons on a solid `#0C0C0C` background (opaque, not transparent).
 
 ## What didn't / gotchas
 
