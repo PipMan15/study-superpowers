@@ -4,6 +4,26 @@ Team: Adam + 1 collaborator. Sprint = 1 week (the 14 sprints in
 `2026-12-29-study-pet-plan.md`). Board: `docs/superpowers/design/study-pet-roadmap.html`
 (status chips + DoD). Task steps: click a task in the tracker.
 
+## Per-task superpowers loop (every task — design, plan, verify, report)
+
+Every task runs through superpowers and leaves a written report the partner can
+review in detail:
+
+1. **Design** — `superpowers:brainstorming`: what/why, the approach, the
+   alternatives → section 1 of the report.
+2. **Plan** — `superpowers:writing-plans`: checkbox steps (start from the task
+   guide, adjust to the real build) → section 2 of the report.
+3. **Execute** — do the steps; TDD where there is logic to test.
+4. **Verify** — `superpowers:verification-before-completion`: paste the evidence
+   (commands, outputs, screenshots, measurements) → section 3 of the report.
+5. **Report + PR** — write
+   `docs/superpowers/reports/sprint-<NN>/<task-id>-<slug>.md` from
+   `docs/superpowers/reports/TEMPLATE.md`, push the branch, open the PR →
+   partner reviews report + code.
+
+The report is what the reviewer reads first: Design → Plan → What happened
+(evidence) → Verdict → Files changed.
+
 ## The fixed loop, every sprint
 
 **1. Sprint planning — first day of the sprint, 30 min**
