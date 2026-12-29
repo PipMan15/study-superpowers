@@ -1,0 +1,10 @@
+name: petprobe
+version: 0.1.0
+description: Hook probe for task 1.4 — logs Hermes skill/LLM/context events
+author: Adam (adamnaemman)
+provides_hooks:
+  - on_skill_lifecycle
+  - post_llm_call
+  - transform_llm_output
+  - pre_llm_call
+requires_hermes: ">=1.1.0"
