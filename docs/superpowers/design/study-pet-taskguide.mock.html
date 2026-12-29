@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Study Pet — Task Guide</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F7F5F1; overflow-x: hidden; }
+  body { font-family: Inter, sans-serif; color: #1F2430; -webkit-font-smoothing: antialiased; }
+  .page { width: 100%; padding: 30px 40px 26px; }
+  .hero { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .kicker { font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2.4px; color: #8A91A0; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { font-size: 44px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.05; margin: 0 0 8px; color: #1B1F2A; }
+  .sub { font-size: 14px; color: #6A7286; margin: 0; line-height: 1.5; }
+  .brand { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+  .brand-name { font-size: 15px; font-weight: 700; }
+  .brand-sub { font-size: 11px; color: #8A91A0; margin-top: 2px; }
+  /* detail card */
+  #view-task { display: flex; justify-content: center; margin-top: 16px; }
+  .detail { width: 860px; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 18px; padding: 22px 26px 22px; }
+  .dtop { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .ghost { border: 1px solid #DCD6CB; background: #FFFFFF; border-radius: 999px; font-size: 11px; font-weight: 600; color: #6A7286; padding: 6px 11px; }
+  .crumb { font-family: 'Space Mono', monospace; font-size: 10.5px; color: #8A91A0; letter-spacing: 0.6px; text-transform: uppercase; }
+  .st { border: 0; border-radius: 999px; font-family: 'Space Mono', monospace; font-size: 8px; font-weight: 700; letter-spacing: 0.5px; padding: 3px 7px; margin-left: auto; }
+  .st-todo { background: #EEF0F4; color: #6A7286; }
+  .dkicker { font-family: 'Space Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: #A3A9B8; margin-bottom: 4px; }
+  .dtitle { font-size: 24px; font-weight: 800; line-height: 1.22; letter-spacing: -0.4px; margin: 0 0 8px; color: #1B1F2A; }
+  .dgoal { font-size: 13px; color: #6A7286; line-height: 1.45; margin-bottom: 14px; }
+  .dgoal b { color: #3A4152; font-weight: 700; }
+  .dwhat { font-size: 13.5px; line-height: 1.5; color: #2C3242; background: #F8F6F1; border: 1px solid #EDE8DF; border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+  .dsec { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.6px; color: #A3A9B8; margin: 0 0 6px; }
+  .steps { list-style: none; margin: 0 0 16px; padding: 0; }
+  .step { display: flex; gap: 10px; align-items: flex-start; border-bottom: 1px solid #F0ECE4; padding: 9px 0; }
+  .step:last-child { border-bottom: 0; }
+  .sb { flex: none; margin-top: 1px; }
+  .cb { width: 9px; height: 9px; border: 1px solid #B4BAC8; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; font-size: 7px; line-height: 1; color: #FFFFFF; background: transparent; }
+  .step.on .cb { background: #16A34A; border-color: #16A34A; }
+  .num { font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; color: #4F46E5; width: 20px; text-align: right; flex: none; padding-top: 1px; }
+  .sbody { flex: 1; min-width: 0; }
+  .stx { font-size: 13px; line-height: 1.5; color: #2C3242; }
+  .step.on .stx { color: #9AA1B1; text-decoration: line-through; }
+  .stx code, .dwhat code { font-family: 'Space Mono', monospace; font-size: 11.5px; background: #F1EFEA; border-radius: 4px; padding: 1px 4px; color: #3A2E6E; }
+  .callout { background: #FEF9E7; border: 1px solid #F2D183; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: #6B4A0B; margin-bottom: 12px; }
+  .callout b { font-weight: 700; }
+  .dodline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .dodlbl { font-family: 'Space Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 1px; color: #A3A9B8; margin-right: 2px; }
+  .dodchip { font-family: 'Space Mono', monospace; font-size: 9px; color: #6A7286; background: #F1EFEA; border-radius: 999px; padding: 3px 8px; }
+  .foot { margin-top: 14px; text-align: center; font-family: 'Space Mono', monospace; font-size: 9.5px; color: #A3A9B8; }
+</style></head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <div class="kicker">study-superpowers · study pet</div>
+      <h1>Task Guide</h1>
+      <p class="sub">Click any task in the tracker to open its step-by-step guide · example shown: task 1.1 · Sprint 1</p>
+    </div>
+    <div class="brand">
+      
+<svg class="mascot" width="58" height="58" viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="58" height="58" rx="14" fill="#EEF0FE"/>
+  <rect x="14" y="10" width="6" height="6" fill="#4F46E5"/>
+  <rect x="20" y="14" width="6" height="6" fill="#4F46E5"/>
+  <rect x="38" y="10" width="6" height="6" fill="#4F46E5"/>
+  <rect x="32" y="14" width="6" height="6" fill="#4F46E5"/>
+  <rect x="14" y="20" width="30" height="24" fill="#4F46E5"/>
+  <rect x="20" y="14" width="18" height="6" fill="#4F46E5"/>
+  <rect x="14" y="44" width="30" height="6" fill="#4F46E5"/>
+  <rect x="20" y="28" width="4" height="6" fill="#FFFFFF"/>
+  <rect x="34" y="28" width="4" height="6" fill="#FFFFFF"/>
+  <rect x="16" y="36" width="4" height="2" fill="#F9A8D4"/>
+  <rect x="38" y="36" width="4" height="2" fill="#F9A8D4"/>
+  <rect x="26" y="38" width="6" height="2" fill="#FFFFFF"/>
+</svg>
+
+      <div><div class="brand-name">Study Pet</div><div class="brand-sub">desktop companion</div></div>
+    </div>
+  </header>
+  <div id="view-task">
+    <div class="detail">
+      <div class="dtop">
+        <span class="ghost">&#8592; Back to Board</span>
+        <span class="crumb">S1 · 29 Dec 2026 – 4 Jan 2027</span>
+        <span class="st st-todo">TO DO</span>
+      </div>
+      <div class="dkicker">TASK 1.1 · PLAN</div>
+      <h2 class="dtitle">Spike UI stack A (PySide6): transparent window, sprite, bubble + 4 buttons</h2>
+      <div class="dgoal"><b>Sprint goal</b> — Pick the pet&#x27;s UI stack with evidence.</div>
+      <div class="dwhat">Uji cepat (spike, bukan code produk): boleh tak PySide6 buat tetingkap pet — transparent, selalu atas, ada sprite + bubble soalan dengan 4 butang a–d. Timebox ~1 hari.</div>
+      <div class="dsec">STEP BY STEP</div>
+      <ol class="steps">
+      <li class="step on">
+        <span class="sb"><span class="cb">&#10003;</span></span>
+        <span class="num">1.</span>
+        <div class="sbody"><div class="stx">Buat branch dari branch kerja: <code>git checkout -b spike/pyside6</code>. Buat folder <code>spikes/pyside6/</code>.</div></div>
+      </li>
+      <li class="step">
+        <span class="sb"><span class="cb"></span></span>
+        <span class="num">2.</span>
+        <div class="sbody"><div class="stx">Buat venv: <code>python -m venv .venv</code>, aktifkan (<code>.venv\Scripts\activate</code>), kemudian <code>pip install PySide6</code>.</div></div>
+      </li>
+      <li class="step">
+        <span class="sb"><span class="cb"></span></span>
+        <span class="num">3.</span>
+        <div class="sbody"><div class="stx">Tulis <code>spike.py</code>: QWidget dengan flags <code>Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool</code>, <code>setAttribute(Qt.WA_TranslucentBackground)</code>, size ~320×260.</div></div>
+      </li>
+      <li class="step">
+        <span class="sb"><span class="cb"></span></span>
+        <span class="num">4.</span>
+        <div class="sbody"><div class="stx">Isi UI: label sprite placeholder (emoji/GIF), satu bubble putih (QFrame) dengan QLabel soalan + 4 QPushButton (a, b, c, d) dalam QHBoxLayout. Klik → <code>print(&quot;Jawapan:&quot;, letter)</code>.</div></div>
+      </li>
+      <li class="step">
+        <span class="sb"><span class="cb"></span></span>
+        <span class="num">5.</span>
+        <div class="sbody"><div class="stx">Tambah drag: <code>mousePressEvent</code> simpan offset, <code>mouseMoveEvent</code> pindah window. Pastikan buka window tak curi fokus (flag <code>Qt.Tool</code> + <code>WA_ShowWithoutActivating</code>).</div></div>
+      </li>
+      <li class="step">
+        <span class="sb"><span class="cb"></span></span>
+        <span class="num">6.</span>
+        <div class="sbody"><div class="stx">Run <code>python spike.py</code>: semak tiada bingkai, desktop belakang nampak (transparent), window kekal atas window lain, 4 butang boleh klik.</div></div>
+      </li>
+      <li class="step">
+        <span class="sb"><span class="cb"></span></span>
+        <span class="num">7.</span>
+        <div class="sbody"><div class="stx">Catat masa (jam: mula → window pertama) dan saiz venv (kanan-klik folder → Properties, atau <code>du -sh .venv</code>), plus isu yang dijumpai.</div></div>
+      </li>
+      <li class="step">
+        <span class="sb"><span class="cb"></span></span>
+        <span class="num">8.</span>
+        <div class="sbody"><div class="stx">Tulis <code>spikes/pyside6/README.md</code>: cara run, masa, saiz, screenshot, had.</div></div>
+      </li></ol>
+      <div class="callout"><b>Done when</b> · Chosen stack&#x27;s spike opens on the desktop: transparent, always-on-top, buttons clickable; decision written</div>
+      <div class="dodline"><span class="dodlbl">DoD</span><span class="dodchip">notes</span><span class="dodchip">decision</span></div>
+    </div>
+  </div>
+  <div class="foot">PAGE 3 OF THE ROADMAP DESIGN · task guide page (opened by clicking a task card)</div>
+</div>
+</body></html>
