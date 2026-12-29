@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Pet — 14-Week Roadmap</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F7F5F1; overflow-x: hidden; }
+  body { font-family: Inter, "Segoe UI", sans-serif; color: #1F2430; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  .page { width: 100%; max-width: 1440px; margin: 0 auto; padding: 30px 40px 26px; }
+  .hero { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .kicker { font-family: 'Space Mono', Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 2.4px; color: #8A91A0; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { font-size: 44px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.05; margin: 0 0 8px; color: #1B1F2A; }
+  .sub { font-size: 14px; color: #6A7286; margin: 0; line-height: 1.5; }
+  .brand { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+  .brand-name { font-size: 15px; font-weight: 700; }
+  .brand-sub { font-size: 11px; color: #8A91A0; margin-top: 2px; }
+  .toolbar { display: flex; align-items: center; gap: 14px; margin: 12px 0 10px; flex-wrap: wrap; }
+  .tabs { display: inline-flex; background: #EDEAE3; border-radius: 999px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; font-size: 12.5px; font-weight: 700; padding: 7px 16px; border-radius: 999px; cursor: pointer; color: #6A7286; }
+  .tabs button.on { background: #FFFFFF; color: #1B1F2A; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .prog { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .pbar { width: 180px; height: 8px; background: #E7E2D9; border-radius: 999px; overflow: hidden; }
+  .pfill { height: 100%; width: 0%; background: #16A34A; border-radius: 999px; transition: width .2s; }
+  .ptext { font-family: 'Space Mono', Consolas, monospace; font-size: 11px; color: #4B5262; }
+  .ghost { border: 1px solid #DCD6CB; background: #FFFFFF; border-radius: 999px; font-size: 11px; font-weight: 600; color: #6A7286; padding: 6px 11px; cursor: pointer; }
+  .ghost:hover { color: #1B1F2A; }
+  .legend { display: flex; gap: 7px; margin: 2px 0 14px; flex-wrap: wrap; align-items: center; }
+  .lg { font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.2px; }
+  .hint { font-size: 11px; color: #A3A9B8; margin-left: 4px; }
+  /* rail */
+  .rail { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; margin-bottom: 16px; }
+  .rl { background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 10px; padding: 6px 4px 5px; text-align: center; cursor: pointer; }
+  .rl:hover { border-color: #B9BFCC; }
+  .rl.msrl { background: #FEF3C7; border-color: #F2D183; }
+  .rw { font-family: 'Space Mono', Consolas, monospace; font-size: 11px; font-weight: 700; color: #4B5262; }
+  .rdt { font-family: 'Space Mono', Consolas, monospace; font-size: 9px; color: #8A91A0; margin-top: 1px; }
+  .rd { font-size: 10px; color: #92400E; line-height: 1.2; margin-top: 1px; }
+  /* board */
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .s { background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 14px 14px 12px; scroll-margin-top: 14px; }
+  .s-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .s-left { display: flex; align-items: baseline; gap: 8px; }
+  .s-id { font-family: 'Space Mono', Consolas, monospace; font-size: 19px; font-weight: 700; color: #1B1F2A; }
+  .s-date { font-family: 'Space Mono', Consolas, monospace; font-size: 10.5px; color: #8A91A0; }
+  .s-right { display: flex; align-items: center; gap: 6px; }
+  .s-count { font-family: 'Space Mono', Consolas, monospace; font-size: 9.5px; color: #8A91A0; }
+  .ms { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #FEF3C7; color: #92400E; white-space: nowrap; }
+  .goal-label { font-family: 'Space Mono', Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: #A3A9B8; margin-bottom: 2px; }
+  .goal { font-size: 15px; font-weight: 600; line-height: 1.32; color: #1B1F2A; margin-bottom: 10px; }
+  .task { display: flex; gap: 8px; align-items: stretch; border: 1px solid #EDE8DF; border-radius: 9px; padding: 6px 8px; margin-bottom: 6px; background: #FCFBF8; }
+  .bar { width: 3px; border-radius: 2px; flex: none; }
+  .tbody { flex: 1; min-width: 0; }
+  .trow { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .tmeta { font-family: 'Space Mono', Consolas, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; }
+  .tt { font-size: 11.5px; line-height: 1.32; color: #2C3242; }
+  .st { border: 0; border-radius: 999px; font-family: 'Space Mono', Consolas, monospace; font-size: 8px; font-weight: 700; letter-spacing: 0.5px; padding: 3px 7px; cursor: pointer; white-space: nowrap; }
+  .st-todo { background: #EEF0F4; color: #6A7286; }
+  .st-doing { background: #E0E7FF; color: #4338CA; }
+  .st-review { background: #FDF1DF; color: #B45309; }
+  .st-done { background: #E6F5EC; color: #15803D; }
+  .is-done .tt, .fcard.is-done .ftx { color: #9AA1B1; text-decoration: line-through; }
+  .done { border-top: 1px dashed #E3DED4; margin-top: 4px; padding-top: 7px; font-size: 10.5px; color: #8A91A0; line-height: 1.35; }
+  /* flow */
+  .rows { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; gap: 14px; align-items: stretch; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; padding: 12px 14px; scroll-margin-top: 14px; }
+  .lead { width: 262px; flex: none; }
+  .lead-top { display: flex; align-items: baseline; gap: 8px; }
+  .sid { font-family: 'Space Mono', Consolas, monospace; font-size: 21px; font-weight: 700; color: #1B1F2A; }
+  .sdate { font-family: 'Space Mono', Consolas, monospace; font-size: 10.5px; color: #8A91A0; }
+  .lead .ms { display: inline-block; margin-top: 6px; }
+  .lead .goal { font-size: 13.5px; margin-top: 8px; }
+  .stages { flex: 1; display: grid; gap: 8px; min-width: 0; }
+  .col { border-left: 1px solid #EFEAE1; padding-left: 8px; min-width: 0; }
+  .col:first-child { border-left: none; padding-left: 0; }
+  .ch { margin-bottom: 6px; }
+  .chip { font-family: 'Space Mono', Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 3px 8px; border-radius: 999px; }
+  .fcard { border: 1px solid #EDE8DF; border-radius: 8px; padding: 5px 7px; margin-bottom: 5px; background: #FCFBF8; }
+  .ftop { display: flex; justify-content: space-between; align-items: center; gap: 5px; margin-bottom: 2px; }
+  .ftm { font-family: 'Space Mono', Consolas, monospace; font-size: 8.5px; font-weight: 700; }
+  .ftx { font-size: 10.5px; line-height: 1.3; color: #2C3242; }
+  .dod { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+  .di { display: inline-flex; align-items: center; gap: 3px; border: 0; background: transparent; padding: 0; cursor: pointer; }
+  .cb { width: 9px; height: 9px; border: 1px solid #B4BAC8; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; font-size: 7px; line-height: 1; color: #FFFFFF; background: transparent; }
+  .di.on .cb { background: #16A34A; border-color: #16A34A; }
+  .dl { font-family: 'Space Mono', Consolas, monospace; font-size: 7.5px; color: #8A91A0; }
+  .di.on .dl { color: #15803D; }
+  .empty { height: 30px; text-align: center; color: #C2C8D4; font-size: 13px; padding-top: 4px; }
+  /* task detail page */
+  #view-task:not([hidden]) { display: flex; justify-content: center; }
+  .detail { width: 100%; max-width: 860px; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 18px; padding: 22px 26px 22px; }
+  .dtop { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .crumb { font-family: 'Space Mono', Consolas, monospace; font-size: 10.5px; color: #8A91A0; letter-spacing: 0.6px; text-transform: uppercase; }
+  .dtop .st { margin-left: auto; }
+  .dkicker { font-family: 'Space Mono', Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; color: #A3A9B8; margin-bottom: 4px; }
+  .dtitle { font-size: 24px; font-weight: 800; line-height: 1.22; letter-spacing: -0.4px; margin: 0 0 8px; color: #1B1F2A; }
+  .dgoal { font-size: 13px; color: #6A7286; line-height: 1.45; margin-bottom: 14px; }
+  .dgoal b { color: #3A4152; font-weight: 700; }
+  .dwhat { font-size: 13.5px; line-height: 1.5; color: #2C3242; background: #F8F6F1; border: 1px solid #EDE8DF; border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+  .dsec { font-family: 'Space Mono', Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.6px; color: #A3A9B8; margin: 0 0 6px; }
+  .steps { list-style: none; margin: 0 0 16px; padding: 0; }
+  .step { display: flex; gap: 10px; align-items: flex-start; border-bottom: 1px solid #F0ECE4; padding: 9px 0; }
+  .step:last-child { border-bottom: 0; }
+  .step .sb { border: 0; background: transparent; padding: 0; cursor: pointer; flex: none; margin-top: 1px; }
+  .step .num { font-family: 'Space Mono', Consolas, monospace; font-size: 11px; font-weight: 700; color: #4F46E5; width: 20px; text-align: right; flex: none; padding-top: 1px; }
+  .sbody { flex: 1; min-width: 0; }
+  .stx { font-size: 13px; line-height: 1.5; color: #2C3242; }
+  .step.on .stx { color: #9AA1B1; text-decoration: line-through; }
+  .cmd { font-family: 'Space Mono', Consolas, monospace; font-size: 11px; background: #F3F1EC; border-radius: 6px; padding: 5px 8px; margin-top: 4px; color: #2C3242; white-space: pre-wrap; word-break: break-word; }
+  .callout { background: #FEF9E7; border: 1px solid #F2D183; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: #6B4A0B; margin-bottom: 12px; }
+  .callout b { font-weight: 700; }
+  .dodline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .dodlbl { font-family: 'Space Mono', Consolas, monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 1px; color: #A3A9B8; margin-right: 2px; }
+  .dodchip { font-family: 'Space Mono', Consolas, monospace; font-size: 9px; color: #6A7286; background: #F1EFEA; border-radius: 999px; padding: 3px 8px; }
+  .stx code, .dwhat code { font-family: 'Space Mono', Consolas, monospace; font-size: 11.5px; background: #F1EFEA; border-radius: 4px; padding: 1px 4px; color: #3A2E6E; }
+  .task, .fcard { cursor: pointer; }
+  .foot { margin-top: 16px; font-family: 'Space Mono', Consolas, monospace; font-size: 9.5px; color: #A3A9B8; }
+  .foot b { color: #6A7286; font-weight: 700; }
+  .chk { display: inline-block; }
+  @media (max-width: 1150px) { .board { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 820px) {
+    .page { padding: 20px 16px; }
+    .board { grid-template-columns: 1fr; }
+    .rail { grid-template-columns: repeat(7, 1fr); }
+    .row { flex-direction: column; }
+    .lead { width: auto; }
+    h1 { font-size: 34px; }
+  }
+  @media print {
+    .toolbar { display: none; }
+    body { background: #FFFFFF; }
+    .page { padding: 12px; }
+    .board { grid-template-columns: repeat(3, 1fr); }
+  }
+  button:focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; }
+  .s, .row, .rl { transition: border-color .15s, background .15s; }
+  .s.flash, .row.flash { border-color: #4F46E5; box-shadow: 0 0 0 2px #4F46E533; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <div class="kicker">study-superpowers · study pet</div>
+      <h1>14-Week Roadmap</h1>
+      <p class="sub">14 sprints × 1 week &nbsp;·&nbsp; 29 Dec 2026 → 5 Apr 2027 &nbsp;·&nbsp; launch = tagged release v0.2.0 &nbsp;·&nbsp; 43 tasks · 4 milestones</p>
+    </div>
+    <div class="brand">
+<svg class="mascot" width="58" height="58" viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="58" height="58" rx="14" fill="#EEF0FE"/>
+  <rect x="14" y="10" width="6" height="6" fill="#4F46E5"/>
+  <rect x="20" y="14" width="6" height="6" fill="#4F46E5"/>
+  <rect x="38" y="10" width="6" height="6" fill="#4F46E5"/>
+  <rect x="32" y="14" width="6" height="6" fill="#4F46E5"/>
+  <rect x="14" y="20" width="30" height="24" fill="#4F46E5"/>
+  <rect x="20" y="14" width="18" height="6" fill="#4F46E5"/>
+  <rect x="14" y="44" width="30" height="6" fill="#4F46E5"/>
+  <rect x="20" y="28" width="4" height="6" fill="#FFFFFF"/>
+  <rect x="34" y="28" width="4" height="6" fill="#FFFFFF"/>
+  <rect x="16" y="36" width="4" height="2" fill="#F9A8D4"/>
+  <rect x="38" y="36" width="4" height="2" fill="#F9A8D4"/>
+  <rect x="26" y="38" width="6" height="2" fill="#FFFFFF"/>
+</svg>
+
+      <div><div class="brand-name">Study Pet</div><div class="brand-sub">desktop companion</div></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="View">
+      <button role="tab" id="tab-board" class="on" data-view="board">Board</button>
+      <button role="tab" id="tab-flow" data-view="flow">Sprint Flow</button>
+    </div>
+    <div class="prog">
+      <div class="pbar" aria-hidden="true"><div class="pfill" id="pfill"></div></div>
+      <span class="ptext" id="ptext">0 / 43 done</span>
+    </div>
+    <button class="ghost" id="reset" title="Clear all statuses and checkboxes">Reset progress</button>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <div id="view-board">
+    <div class="rail" id="rail"></div>
+    <main class="board" id="board"></main>
+  </div>
+  <div id="view-flow" hidden>
+    <section class="rows" id="rows"></section>
+  </div>
+  <div id="view-task" hidden></div>
+
+  <div class="foot">PLAN · docs/superpowers/plans/2026-12-29-study-pet-plan.md &nbsp;·&nbsp; DESIGN · docs/superpowers/specs/2026-12-29-study-pet-design.md &nbsp;·&nbsp; progress is saved in this browser (localStorage)</div>
+</div>
+
+<script>
+const DATA = {"sprints": [{"id": 1, "dates": "29 Dec 2026 – 4 Jan 2027", "goal": "Pick the pet's UI stack with evidence.", "done": "Chosen stack's spike opens on the desktop: transparent, always-on-top, buttons clickable; decision written", "ms": "Stack decided", "w": "29/12"}, {"id": 2, "dates": "5–11 Jan", "goal": "A local server and state file the pet can talk to.", "done": "curl 127.0.0.1:8765/state returns JSON after a Hermes start", "ms": null, "w": "05/01"}, {"id": 3, "dates": "12–18 Jan", "goal": "A question travels agent → pet, and the clicked answer travels back.", "done": "active-recall emits the block; state holds pending_question; curl answer → agent gets 'Jawapan: b'", "ms": null, "w": "12/01"}, {"id": 4, "dates": "19–25 Jan", "goal": "A transparent, always-on-top pet window that lives on the desktop.", "done": "Window sits on the desktop, draggable, above other windows; tray works", "ms": null, "w": "19/01"}, {"id": 5, "dates": "26 Jan – 1 Feb", "goal": "The pet shows the live question and posts the click.", "done": "Stubbed question appears on the pet; a click returns 200", "ms": null, "w": "26/01"}, {"id": 6, "dates": "2–8 Feb", "goal": "A whole quiz runs by clicking the pet — start to finish.", "done": "5 questions answered by clicking straight through, agent marks each", "ms": "Quiz loop live", "w": "02/02"}, {"id": 7, "dates": "9–15 Feb", "goal": "The pet visibly reacts to right and wrong answers.", "done": "Answering right/wrong visibly changes the pet; chat answer follows the agent's marking", "ms": null, "w": "09/02"}, {"id": 8, "dates": "16–22 Feb", "goal": "Starting a study session wakes the pet.", "done": "A skill load wakes the pet within a second", "ms": null, "w": "16/02"}, {"id": 9, "dates": "23 Feb – 1 Mar", "goal": "The pet sleeps after 3 quiet days; the streak is counted.", "done": "Fake-date tests pass; pet visibly asleep after 3 quiet days", "ms": null, "w": "23/02"}, {"id": 10, "dates": "2–8 Mar", "goal": "The pet can break without breaking the study session.", "done": "Killing the pet mid-question leaves the session usable; all fallback tests pass", "ms": "M1 feature-complete", "w": "02/03"}, {"id": 11, "dates": "9–15 Mar", "goal": "A pet that feels good to live with every day.", "done": "Restart keeps position; settings take effect", "ms": null, "w": "09/03"}, {"id": 12, "dates": "16–22 Mar", "goal": "A stranger can install it from the README alone.", "done": "A fresh profile gets a working pet following the README only", "ms": null, "w": "16/03"}, {"id": 13, "dates": "23–29 Mar", "goal": "Prove M1 works — review, fix, check every goal.", "done": "QA checklist all ticked or explicitly deferred; test suite green", "ms": null, "w": "23/03"}, {"id": 14, "dates": "30 Mar – 5 Apr", "goal": "v0.2.0 tagged and released.", "done": "Tagged release installs on a clean profile and the demo runs", "ms": "LAUNCH · v0.2.0", "w": "30/03"}], "tasks": [{"id": "1.1", "sprint": 1, "phase": "Plan", "text": "Spike UI stack A (PySide6): transparent window, sprite, bubble + 4 buttons"}, {"id": "1.2", "sprint": 1, "phase": "Plan", "text": "Spike UI stack B (Go + Wails) — same acceptance"}, {"id": "1.3", "sprint": 1, "phase": "Plan", "text": "Spike UI stack C (Flutter Windows) — same acceptance"}, {"id": "1.4", "sprint": 1, "phase": "Plan", "text": "Bridge probe: on_skill_lifecycle, quiz block out, inject_message answer in"}, {"id": "1.5", "sprint": 1, "phase": "Plan", "text": "Comparison table + stack decision; update design doc"}, {"id": "2.1", "sprint": 2, "phase": "Develop", "text": "State module + tests (state.json: last_study_date, streak, mood, asleep)"}, {"id": "2.2", "sprint": 2, "phase": "Develop", "text": "Bridge HTTP server (GET /state, POST /answer) + tests"}, {"id": "2.3", "sprint": 2, "phase": "Develop", "text": "Wire bridge start into plugin register; fail open on port clash"}, {"id": "3.1", "sprint": 3, "phase": "Design", "text": "Quiz block schema + parse/strip tests"}, {"id": "3.2", "sprint": 3, "phase": "Develop", "text": "active-recall skill: emit quiz block, every question a 4-option MCQ"}, {"id": "3.3", "sprint": 3, "phase": "Develop", "text": "pre_llm_call pet note · post_llm_call extract · inject_message answer"}, {"id": "3.4", "sprint": 3, "phase": "Test", "text": "Round-trip test with fake pet (curl)"}, {"id": "4.1", "sprint": 4, "phase": "Develop", "text": "Pet window: frameless, transparent, always-on-top, draggable"}, {"id": "4.2", "sprint": 4, "phase": "Develop", "text": "Placeholder sprite + tray icon (show/hide/quit)"}, {"id": "4.3", "sprint": 4, "phase": "Develop", "text": "Start with Windows"}, {"id": "5.1", "sprint": 5, "phase": "Develop", "text": "Poll /state; speech bubble with question + 4 buttons"}, {"id": "5.2", "sprint": 5, "phase": "Develop", "text": "Click → POST /answer; ignore double-click"}, {"id": "5.3", "sprint": 5, "phase": "Test", "text": "Test: click reaches bridge, session receives answer"}, {"id": "6.1", "sprint": 6, "phase": "Test", "text": "End-to-end quiz loop: question → click → mark → next question"}, {"id": "6.2", "sprint": 6, "phase": "Test", "text": "Fix defects; record demo run"}, {"id": "7.1", "sprint": 7, "phase": "Design", "text": "Design mood sprites (idle / happy / sad) + bubble look"}, {"id": "7.2", "sprint": 7, "phase": "Develop", "text": "Mood set on answer; reset to neutral at new session"}, {"id": "7.3", "sprint": 7, "phase": "Test", "text": "Test: right → happy, wrong → sad, chat answer follows marking"}, {"id": "8.1", "sprint": 8, "phase": "Develop", "text": "Wake on on_skill_lifecycle; update last_study_date + streak"}, {"id": "8.2", "sprint": 8, "phase": "Develop", "text": "Asleep → waking → idle transition"}, {"id": "8.3", "sprint": 8, "phase": "Test", "text": "Test: skill load wakes a sleeping pet"}, {"id": "9.1", "sprint": 9, "phase": "Develop", "text": "Sleep rule (3 days without study) + streak counting"}, {"id": "9.2", "sprint": 9, "phase": "Test", "text": "Fake-date tests: sleep boundaries, streak reset"}, {"id": "9.3", "sprint": 9, "phase": "Develop", "text": "Asleep state shown on screen at startup"}, {"id": "10.1", "sprint": 10, "phase": "Develop", "text": "Dismiss / 60 s timeout → question back to chat"}, {"id": "10.2", "sprint": 10, "phase": "Test", "text": "Pet absent / dead / port taken → chat works (regression tests)"}, {"id": "10.3", "sprint": 10, "phase": "Develop", "text": "Chat-typed answer counts; new session takes over"}, {"id": "10.4", "sprint": 10, "phase": "Test", "text": "Fallback tests + full test suite"}, {"id": "11.1", "sprint": 11, "phase": "Develop", "text": "Sprite animation + bubble styling"}, {"id": "11.2", "sprint": 11, "phase": "Develop", "text": "Remember window position; settings (port, sleep days)"}, {"id": "12.1", "sprint": 12, "phase": "Develop", "text": "README section: install, run, troubleshoot"}, {"id": "12.2", "sprint": 12, "phase": "Develop", "text": "Declare pet-app install step in plugin docs"}, {"id": "12.3", "sprint": 12, "phase": "Test", "text": "Clean-profile install test"}, {"id": "13.1", "sprint": 13, "phase": "Review", "text": "Code review pass + fixes"}, {"id": "13.2", "sprint": 13, "phase": "Test", "text": "QA checklist against M1 goals"}, {"id": "14.1", "sprint": 14, "phase": "Launch", "text": "Bump version 0.2.0; tag v0.2.0"}, {"id": "14.2", "sprint": 14, "phase": "Launch", "text": "Release notes + demo GIF"}, {"id": "14.3", "sprint": 14, "phase": "Launch", "text": "Announce; merge design + plan PRs"}], "phaseColor": {"Plan": "#4F46E5", "Design": "#0891B2", "Develop": "#16A34A", "Test": "#D97706", "Review": "#7C3AED", "Launch": "#DC2626"}, "phases": ["Plan", "Design", "Develop", "Test", "Review", "Launch"], "dod": {"Plan": ["notes", "decision"], "Design": ["spec", "ok"], "Develop": ["code", "test", "commit"], "Test": ["passes"], "Review": ["reviewed"], "Launch": ["tag", "notes"]}, "guides": {"1.1": {"what": "Uji cepat (spike, bukan code produk): boleh tak PySide6 buat tetingkap pet — transparent, selalu atas, ada sprite + bubble soalan dengan 4 butang a–d. Timebox ~1 hari.", "steps": ["Buat branch dari branch kerja: `git checkout -b spike/pyside6`. Buat folder `spikes/pyside6/`.", "Buat venv: `python -m venv .venv`, aktifkan (`.venv\\Scripts\\activate`), kemudian `pip install PySide6`.", "Tulis `spike.py`: QWidget dengan flags `Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool`, `setAttribute(Qt.WA_TranslucentBackground)`, size ~320×260.", "Isi UI: label sprite placeholder (emoji/GIF), satu bubble putih (QFrame) dengan QLabel soalan + 4 QPushButton (a, b, c, d) dalam QHBoxLayout. Klik → `print(\"Jawapan:\", letter)`.", "Tambah drag: `mousePressEvent` simpan offset, `mouseMoveEvent` pindah window. Pastikan buka window tak curi fokus (flag `Qt.Tool` + `WA_ShowWithoutActivating`).", "Run `python spike.py`: semak tiada bingkai, desktop belakang nampak (transparent), window kekal atas window lain, 4 butang boleh klik.", "Catat masa (jam: mula → window pertama) dan saiz venv (kanan-klik folder → Properties, atau `du -sh .venv`), plus isu yang dijumpai.", "Tulis `spikes/pyside6/README.md`: cara run, masa, saiz, screenshot, had."]}, "1.2": {"what": "Spike yang sama untuk Go + Wails (UI dalam WebView2 yang dah ada dalam Windows 11).", "steps": ["Install Go: https://go.dev/dl/ atau `winget install GoLang.Go`.", "Install Wails CLI: `go install github.com/wailsapp/wails/v2/cmd/wails@latest`. Tambah `%USERPROFILE%\\go\\bin` ke PATH, semak `wails doctor` (WebView2 patut dah ada).", "`wails init -n petspike -t vanilla`, kemudian buka `main.go` → set `Frameless: true`, `AlwaysOnTop: true`, dan `Windows: &windows.Options{ WebviewIsTransparent: true, WindowIsTranslucent: true, DisableFramelessWindowDecorations: true }`.", "Edit `frontend/index.html`: bubble soalan + 4 butang; CSS `html, body { background: transparent }`; butang → `console.log`.", "`wails dev` (atau `wails build` → exe dalam `build/bin/`). Semak: transparent, selalu atas, butang klik, drag (guna CSS `--wails-draggable: drag`).", "Catat masa & saiz exe, tulis `spikes/wails/README.md` (cara run, masa, saiz, had)."]}, "1.3": {"what": "Spike yang sama untuk Flutter Windows — stack yang kau dah biasa guna dalam FYP.", "steps": ["Semak `flutter doctor`, kemudian `flutter config --enable-windows-desktop`.", "`flutter create --platforms=windows petspike`, `cd petspike`, `flutter pub add window_manager`.", "Dalam `main.dart`: `await windowManager.ensureInitialized();` dengan `WindowOptions(size: Size(320, 260), alwaysOnTop: true, titleBarStyle: TitleBarStyle.hidden)`, dan `setAsFrameless()`.", "Cuba background transparent (window_manager / DWM). Kalau tak jadi, catat sebagai risiko — itu penemuan penting spike.", "UI: Column → Text (soalan) + Row 4 ElevatedButton; tekan → `debugPrint`.", "`flutter run -d windows`. Semak: transparent, selalu atas, butang klik. Catat masa & saiz `build/windows/x64/runner/Release`.", "Tulis `spikes/flutter/README.md`."]}, "1.4": {"what": "Uji jambatan Hermes § pet: (a) `on_skill_lifecycle` kena tahu bila skill study dimuat, (b) `post_llm_call` / `transform_llm_output` boleh baca/tukar reply agent, (c) `ctx.inject_message()` boleh hantar mesej masuk ke sesi. Ini risiko teknikal paling besar — uji dulu.", "steps": ["Buat plugin probe BERASINGAN (jangan kacau study-superpowers): folder `~/.hermes/plugins/petprobe/` dengan `plugin.yaml` + `__init__.py` yang ada `register(ctx)`.", "Dalam `register(ctx)`: daftar hook yang tulis ke fail log (path penuh, contoh `C:\\Users\\...\\petprobe.log`): `on_skill_lifecycle` (nama skill + session_id), `post_llm_call` (session_id + teks reply), `pre_llm_call` (session_id, user_message).", "Enable plugin: `hermes plugins list` → `hermes plugins enable petprobe` (atau `hermes plugins install <folder> --enable`). Start sesi Hermes baru.", "Uji (a): dalam chat, panggil skill study (contoh taip \"quiz me\" supaya `active-recall` dimuat). Buka `petprobe.log` — ada event skill?", "Uji (b): tanya apa-apa soalan; `post_llm_call` catat teks reply? Catat juga payload lain yang berguna (session_key).", "Uji (c): tambah trigger mudah — hook `pre_llm_call` yang semak fail `send.txt`; kalau ada teks, panggil `ctx.inject_message(teks, session_key=session_id)` dan kosongkan fail tu. Taip apa-apa dalam chat → semak mesej tu sampai sebagai user message, dan sama ada ia DIPAPARKAN dalam CLI.", "Tulis `spikes/bridge-probe/README.md`: hook mana jalan, payload apa, apa yang tak jalan (contoh paparan dalam CLI), cadangan untuk Sprint 3."]}, "1.5": {"what": "Bandingkan 3 spike, pilih satu stack, dan tulis keputusan tu dalam repo.", "steps": ["Buat jadual (Excel atau markdown): baris = calon (PySide6, Wails, Flutter); kolum = masa ke window pertama (jam), saiz install/build, toolchain yang kena install, risiko yang ditemui, pengalaman sedia ada.", "Guna peraturan keputusan: calon paling ringan yang lulus acceptance spike (transparent + always-on-top + butang klik). Tulis sebab.", "Tulis `docs/superpowers/specs/2026-12-29-study-pet-stack-decision.md`: keputusan, jadual, apa yang diukur, had.", "Update `docs/superpowers/specs/2026-12-29-study-pet-design.md` bahagian Approach B: tukar \"deferred to Sprint 1\" → keputusan + link fail keputusan.", "Commit, push, update PR #5 dengan ringkasan keputusan."]}, "2.1": {"what": "Modul state: satu fail JSON yang simpan last_study_date, streak, mood, asleep, pending_question.", "steps": ["Tulis test dulu: `tests/test_pet_state.py` — default (asleep False, mood neutral, streak 0, last_study_date None) dan load/save round-trip.", "Implement `.hermes-plugin/study_pet/state.py`: `load(path=None) -> dict`, `save(data, path=None) -> None`. Default path `~/.hermes/study-pet/state.json` (env `STUDY_PET_STATE`); buat folder kalau belum ada.", "Run: `python -m pytest tests/test_pet_state.py -v` → semua lulus.", "Commit."]}, "2.2": {"what": "Server HTTP kecil atas 127.0.0.1:8765 — ini yang app pet akan panggil.", "steps": ["Tulis test: `tests/test_pet_bridge.py` — `GET /state` → 200 JSON ikut state; `POST /answer` `{\"letter\":\"b\"}` → 200 `{\"ok\": true}` dan simpan letter pada pending_question; `{\"letter\":\"x\"}` → 400.", "Implement `.hermes-plugin/study_pet/bridge.py` dengan `http.server.ThreadingHTTPServer`, bind `127.0.0.1` port 8765 (env `STUDY_PET_PORT`). Fungsi: `make_server(port)`, `start()`.", "Run pytest → lulus.", "Manual: start server, `curl http://127.0.0.1:8765/state` → JSON."]}, "2.3": {"what": "Sambungkan bridge ke plugin supaya dia hidup bila Hermes jalan — dan tak matikan study session kalau port dah dipakai.", "steps": ["Dalam `.hermes-plugin/__init__.py` `register(ctx)`: panggil `bridge.start()` sekali (simpan server dalam variable).", "Bungkus dalam `try/except`: kalau port dipakai / gagal start, log warning dan teruskan (fail open).", "Daftar cleanup (atexit atau unload hook) untuk tutup server.", "Start Hermes baru → `curl 127.0.0.1:8765/state` → JSON. Tutup Hermes → port bebas semula."]}, "3.1": {"what": "Tetapkan format quiz block (yang agent tulis dalam reply) dan parser-nya.", "steps": ["Format: fenced block `study-pet-quiz` berisi JSON `{\"question\": ..., \"options\": {\"a\": ..., \"b\": ..., \"c\": ..., \"d\": ...}, \"answer\": \"b\", \"source\": \"p12\"}`.", "Tulis `tests/test_quiz_block.py`: block valid → extract; tiada block → None; JSON rosak → None; `strip()` buang block sepenuhnya tapi teks lain kekal.", "Implement `quiz_block.extract(text) -> dict | None` dan `quiz_block.strip(text) -> str`.", "pytest → lulus."]}, "3.2": {"what": "Kemas kini skill active-recall supaya bila pet listening, soalan jadi MCQ 4 pilihan dan ada quiz block. Tanpa nota pet, skill kekal macam sekarang.", "steps": ["Tambah dalam `skills/active-recall/SKILL.md` satu seksyen: \"When the turn includes the Study Pet note: after your one-line marking, emit the quiz block; every question is a 4-option MCQ — write three plausible distractors; options a–d, answer letter, source page.\"", "Pastikan ayat jelas bahawa tanpa nota pet → behaviour lama (soalan terbuka).", "Uji dalam chat: dengan nota pet (Sprint 3 hook), agent kena keluarkan block; tanpa nota, soalan lama."]}, "3.3": {"what": "Sambungkan hook: nota pet masuk (pre_llm_call), block keluar (post_llm_call / transform_llm_output), jawapan masuk balik ke sesi (inject_message).", "steps": ["`pre_llm_call`: kalau bridge hidup → return `{\"context\": NOTA_PET}`; kalau tidak → `None`.", "Simpan `session_key` sesi yang memuatkan skill study (owner sesi).", "`post_llm_call` atau `transform_llm_output`: extract block → simpan ke `state.pending_question`; buang block dari teks yang dipaparkan (transform_llm_output pulangkan teks tanpa block).", "`POST /answer`: panggil `ctx.inject_message(f\"Jawapan: {letter}\", session_key=owner)`.", "Uji: jalankan chat quiz → state ada pending_question, chat tak tunjuk block."]}, "3.4": {"what": "Uji round-trip penuh guna 'fake pet' (curl) sebelum app pet wujud.", "steps": ["Jalankan sesi quiz → block → semak `state.json` ada `pending_question`.", "`curl -X POST http://127.0.0.1:8765/answer -H \"Content-Type: application/json\" -d \"{\\\"letter\\\":\\\"b\\\"}\"`.", "Semak sesi Hermes: agent terima `Jawapan: b` dan sambung mark + soalan seterusnya.", "Catat apa yang berlaku (termasuk sama ada mesej tu dipaparkan dalam CLI vs TUI/desktop)."]}, "4.1": {"what": "Tetingkap pet sebenar (guna stack yang dipilih dalam Sprint 1): transparent, always-on-top, draggable.", "steps": ["Buat folder app pet dalam repo (`pet-app/` ikut stack) — satu proses berasingan dari plugin.", "Window: frameless + transparent + always-on-top; saiz kecil (~200×200 untuk pet); boleh drag dengan mouse.", "Pastikan tak curi fokus bila muncul (show without activate).", "Tambah butang/area untuk drag; simpan posisi dalam memori dulu.", "Uji: window duduk atas desktop, boleh drag, di atas window lain, taip dalam Notepad tak terganggu."]}, "4.2": {"what": "Tray icon + menu Show/Hide/Quit — pet kena boleh di-hide tanpa tutup app.", "steps": ["Tambah tray icon (Qt: `QSystemTrayIcon`; Wails: tray API) dengan menu Show, Hide, Quit.", "Hide = sembunyi window; Show = tunjuk semula; Quit = exit penuh.", "Guna sprite placeholder (emoji/bulatan) buat masa ni.", "Uji: tray muncul, menu berfungsi, quit betul-betul menutup proses."]}, "4.3": {"what": "Pet auto-start bila Windows log in.", "steps": ["Tambah registry Run key (HKCU): `reg add HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run /v StudyPet /d \"<path-exe>\"` — atau shortcut dalam `shell:startup`.", "Uji: log out / log in, pet muncul sendiri.", "Tambah cara untuk buang autostart (contoh fail `settings` atau arahan `--no-autostart`)."]}, "5.1": {"what": "App pet poll `/state` dan paparkan soalan yang ada dalam `pending_question`.", "steps": ["Timer 500 ms: GET `http://127.0.0.1:8765/state`.", "Kalau `pending_question` ada → tunjuk bubble: teks soalan + 4 butang (label option + huruf a–d). Kalau tiada → sorok bubble.", "Kemas kini bubble bila soalan bertukar (banding id/teks).", "Uji dengan set `pending_question` dalam state.json (atau curl kalau bridge bagi endpoint)."]}, "5.2": {"what": "Klik butang → hantar jawapan ke bridge; elak double-click.", "steps": ["Bila butang diklik → `POST /answer` dengan `{\"letter\": \"b\"}`.", "Disable semua butang serta-merta sehingga state berubah (atau 2 saat), supaya tak hantar dua kali.", "Tunjuk state 'menunggu' — contoh bubble pudar ke background.", "Uji: klik → bridge balas 200; log menyimpan letter."]}, "5.3": {"what": "Test hujung-ke-hujung 'klik pet → sampai ke sesi' tanpa agent lagi.", "steps": ["Set pending_question palsu dalam state, buka app pet.", "Klik satu jawapan → semak bridge dapat 200 dan state bawah `pending_question.answer_letter` = letter tu.", "Kalau owner sesi wujud (dari Sprint 3), semak `inject_message` dipanggil.", "Catat hasil + apa yang rosak; betulkan."]}, "6.1": {"what": "Larian penuh: sesi study → agent bagi soalan → pet tunjuk → klik → agent mark → soalan seterusnya.", "steps": ["Mula sesi Hermes baru, panggil `active-recall` (taip \"quiz me\").", "Pastikan pet bangun / muncul, bubble tunjuk soalan pertama dengan 4 pilihan.", "Klik jawapan → agent terima, mark Betul/Salah, bagi soalan seterusnya → bubble bertukar.", "Ulang untuk 5 soalan tanpa henti. Catat setiap masalah yang muncul.", "Simpan screenshot/GIF dan commit."]}, "6.2": {"what": "Betulkan defect yang dijumpai dalam 6.1 dan rakam demo.", "steps": ["Senaraikan semua defect (fail/tiket kecil atau nota).", "Betulkan satu per satu dengan test kecil bila boleh.", "Rakam demo (OBS/ShareX/Xbox Game Bar) — 30-60 saat: mula quiz → klik → mark → next.", "Simpan dalam `docs/superpowers/design/demo/` dan commit."]}, "7.1": {"what": "Reka sprite mood: idle, happy, sad (tambah asleep/waking yang sedia ada).", "steps": ["Buat spec kecil: saiz, warna, bentuk mata/mulut untuk setiap mood (contoh: happy = mata bintang/mulut senyum; sad = telinga jatuh).", "Hasilkan asset (GIF/PNG sequence) — simpan dalam `pet-app/assets/mood/`.", "Pastikan ada versi untuk setiap mood dan transisi masuk/keluar.", "Uji: tukar fail mood secara manual, tengok pet berubah."]}, "7.2": {"what": "Logik mood ikut jawapan: betul → happy, salah → sad; neutral semula bila sesi baru.", "steps": ["Bila `POST /answer` masuk: banding letter dengan `answer` dalam pending_question → set `mood` = happy / sad dalam state; simpan.", "Bila sesi study baru bermula (skill load) → `mood` = neutral.", "App pet baca mood dari `/state` → tukar sprite.", "Uji dengan curl: hantar letter betul → mood happy; letter salah → mood sad."]}, "7.3": {"what": "Test penuh mood, termasuk jawapan dalam chat.", "steps": ["Jawab betul melalui pet → mood happy.", "Jawab salah melalui pet → mood sad.", "Jawab dengan MENAIP dalam chat → mood ikut marking agent (Betul/Salah).", "Sesi study baru → mood neutral.", "Catat keputusan."]}, "8.1": {"what": "Wake: bila skill study dimuat (on_skill_lifecycle), pet bangun dan update last_study_date + streak.", "steps": ["Dalam hook `on_skill_lifecycle`: kalau nama skill dalam senarai study-superpowers → `asleep = False`, `last_study_date = today`, streak update (sekali sehari).", "Tulis ke state.json (atomik: tulis fail sementara kemudian rename).", "Uji: dengan state asleep=True, jalankan skill → semak state berubah."]}, "8.2": {"what": "Animasi/transisi asleep → waking → idle pada pet.", "steps": ["Tambah state machine kecil dalam app pet (asleep, waking, idle, happy, sad).", "Bila state berubah dari asleep ke tidak → tunjuk sprite waking ~1 saat → idle.", "Uji: ubah state.json manually → pet bangun."]}, "8.3": {"what": "Test: skill load bangunkan pet dalam masa ~1 saat.", "steps": ["Set state asleep=True; tutup/buka pet (atau semak state).", "Dalam chat, panggil skill study.", "Semak pet bangun dalam ≤1s (timer poll 500ms).", "Catat masa sebenar."]}, "9.1": {"what": "Peraturan tidur (3 hari tanpa study) + streak.", "steps": ["Kira: kalau `today - last_study_date > 3 hari` → `asleep = True`. Kira setiap kali state dibaca dan masa plugin start.", "Streak: +1 bila study pertama pada hari baru; reset bila ada hari terlepas (gap >1 hari).", "Simpan semua dalam state.json."]}, "9.2": {"what": "Test dengan tarikh palsu (function terima `today` sebagai argumen supaya senang di-test).", "steps": ["Test: 3 hari lepas → masih awake; 4 hari lepas → asleep.", "Test: streak naik sekali sehari; hari terlepas reset.", "Test: tiada last_study_date (first run) → asleep? (tentukan: ya, tidur sampai study pertama).", "pytest → lulus."]}, "9.3": {"what": "Tunjuk state asleep di skrin bila app pet start (atau bila state kata tidur).", "steps": ["Bila app pet start: dapatkan `/state`; kalau sleepy → tunjuk sprite tidur.", "Bila `pending_question` atau study baru → bangun.", "Uji: set last_study_date 5 hari lepas → buka pet → tidur."]}, "10.1": {"what": "Bubble dismiss / timeout 60 saat → soalan masuk balik ke chat (session tak tersangkut).", "steps": ["Tambah butang X pada bubble dan satu timer 60s yang bermula bila soalan ditunjuk.", "Bila X ditekan atau timer tamat → `POST /dismiss` (atau `/answer {\"skip\": true}`).", "Plugin: bila dismiss → `inject_message` soalan yang sama ke chat sebagai teks (soalan + pilihan a–d), clear pending.", "Uji: dismiss bubble → soalan muncul dalam chat; sesi terus berfungsi."]}, "10.2": {"what": "Pet takde / mati / port clash → study session jalan macam biasa (fail open).", "steps": ["Test: tanpa plugin bridge (port tak didengar) → `pre_llm_call` tak bagi nota pet; skill jalan macam dulu (soalan terbuka).", "Test: bunuh app pet masa soalan pending → plugin masih terima chat answer; tak hang.", "Regression: jalankan `active-recall` chat-only (tanpa pet) → semua jalan macam sebelum ni.", "pytest."]}, "10.3": {"what": "Jawapan dalam chat tetap dikira; sesi study baru ambil alih pet.", "steps": ["Plugin: bila user taip jawapan dalam chat (mana-mana mesej masa pending ada) → clear pending, mood ikut marking agent.", "Bila sesi study baru mula masa pending lama ada → soalan lama `inject_message` balik ke chat sesi lama; pet tukar owner.", "Uji kedua-dua senario."]}, "10.4": {"what": "Test semua fallback + full suite.", "steps": ["Tulis test untuk 10.1–10.3 (unit tests plugin + test manual app pet).", "Run `python -m pytest -v` — semua hijau.", "Catat keputusan dalam nota sprint."]}, "11.1": {"what": "Polish: animasi sprite & bubble.", "steps": ["Tambah animasi frame (GIF/sequence) untuk idle & mood; masa frame ~150-250ms.", "Kemaskan bubble: padding, sudut, shadow lembut, font 12px+.", "Uji semua state: idle, happy, sad, asleep."]}, "11.2": {"what": "Ingat posisi window + settings (port, sleep days, poll interval).", "steps": ["Simpan x,y window dalam fail settings (atau state.json) setiap kali drag selesai; load masa start.", "Settings melalui env atau fail kecil: `STUDY_PET_PORT`, `STUDY_PET_SLEEP_DAYS` (default 3), `STUDY_PET_POLL_MS` (default 500).", "Uji: restart → posisi sama; tukar sleep days → tidur ikut nilai baru."]}, "12.1": {"what": "README: apa pet ni, keperluan, cara install, cara run, troubleshoot.", "steps": ["Tambah seksyen 'Study Pet' dalam README.md: apa dia, apa dia perlukan (Python/PySide6 atau Wails/Go atau Flutter), cara install & run.", "Tulis troubleshooting: port dipakai, pet tak muncul, tray tak ada, cara reset state (`~/.hermes/study-pet/state.json`).", "Pastikan arahan sama dengan apa yang kau sendiri guna masa test."]}, "12.2": {"what": "Dokumenkan langkah install/build app pet dalam docs plugin (dan dependency Python kalau ada).", "steps": ["Tambah seksyen install dalam README/docs plugin: dependency Python plugin (jika ada), langkah build/run app pet.", "Kemas kini `plugin.yaml` versi & description kalau perlu."]}, "12.3": {"what": "Uji install di profil Hermes bersih (fresh profile) ikut README saja.", "steps": ["Buat profil Hermes baru (atau folder home baru) dan install plugin dari GitHub.", "Ikut README dari mula → patut dapat pet yang jalan.", "Catat apa yang tersekat; betulkan README/docs."]}, "13.1": {"what": "Code review pass + fixes.", "steps": ["Guna skill `superpowers:requesting-code-review` (atau review manual: security, error handling, fail-open).", "Betulkan semua isu yang dilaporkan.", "Run full test suite → hijau."]}, "13.2": {"what": "QA checklist ikut 6 goal M1 dalam design doc.", "steps": ["Semak setiap goal: wake, quiz a–d, answer return, mood, sleep/presence, launch.", "Setiap satu: uji manual dan tick; kalau gagal → fix atau defer dengan nota.", "Update checklist dalam nota sprint."]}, "14.1": {"what": "Bump versi 0.2.0 dan tag release.", "steps": ["Update `plugin.yaml` version → 0.2.0.", "`git tag v0.2.0` + `git push origin v0.2.0`.", "Pastikan tag atas commit main yang betul (lepas PR merge)."]}, "14.2": {"what": "Release notes + demo GIF.", "steps": ["Buat GitHub Release untuk v0.2.0: apa M1 buat, cara install, had yang diketahui.", "Lampirkan demo GIF/video dalam release notes & README."]}, "14.3": {"what": "Umumkan & merge PR design + plan (kalau belum).", "steps": ["Merge PR #5 (design + plan + tracker) lepas review collaborator.", "Post ringkasan dalam issue/PR atau kumpulan — apa yang dilepaskan.", "Tutup task board: semua 43 task DONE atau dipindah ke backlog."]}}};
+const KEY = "study-pet-roadmap-v1";
+const ORDER = ["todo", "doing", "review", "done"];
+const LABEL = { todo: "TO DO", doing: "DOING", review: "REVIEW", done: "DONE" };
+let ST = {};
+try { ST = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { ST = {}; }
+function ts(id) { const t = ST[id] || (ST[id] = { status: "todo", dod: {} }); if (!t.dod) t.dod = {}; if (!t.steps) t.steps = {}; return t; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function md(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"); }
+const byId = {}; DATA.tasks.forEach(t => byId[t.id] = t);
+const bySprint = {}; DATA.tasks.forEach(t => { (bySprint[t.sprint] = bySprint[t.sprint] || []).push(t); });
+
+function statusChip(id) {
+  const s = ts(id).status;
+  return `<button class="st st-${s}" data-act="status" data-id="${id}" title="Click to change status">${LABEL[s]}</button>`;
+}
+
+function renderRail() {
+  document.getElementById("rail").innerHTML = DATA.sprints.map(sp => `
+    <button class="rl${sp.ms ? " msrl" : ""}" data-act="jump" data-sprint="${sp.id}" title="Jump to S${sp.id}">
+      <div class="rw">W${sp.id}</div><div class="rdt">${sp.w}</div>${sp.ms ? '<div class="rd">&#9670;</div>' : ""}
+    </button>`).join("");
+}
+
+function renderBoard() {
+  document.getElementById("board").innerHTML = DATA.sprints.map(sp => {
+    const ts_ = bySprint[sp.id] || [];
+    const doneN = ts_.filter(t => ts(t.id).status === "done").length;
+    const rows = ts_.map(t => {
+      const c = DATA.phaseColor[t.phase]; const s = ts(t.id).status;
+      return `<div class="task${s === "done" ? " is-done" : ""}" data-id="${t.id}">
+              <div class="bar" style="background:${c}"></div>
+        <div class="tbody">
+          <div class="trow"><span class="tmeta" style="color:${c}">${t.id} · ${t.phase.toUpperCase()}</span>${statusChip(t.id)}</div>
+          <div class="tt">${esc(t.text)}</div>
+        </div></div>`;
+    }).join("");
+    return `<article class="s" data-sprint="${sp.id}">
+      <div class="s-top">
+        <div class="s-left"><span class="s-id">S${sp.id}</span><span class="s-date">${sp.dates}</span></div>
+        <div class="s-right"><span class="s-count">${doneN}/${ts_.length}</span>${sp.ms ? `<span class="ms">&#9670; ${esc(sp.ms)}</span>` : ""}</div>
+      </div>
+      <div class="goal-label">GOAL</div>
+      <div class="goal">${esc(sp.goal)}</div>
+      <div class="tasks">${rows}</div>
+      <div class="done">Done when · ${esc(sp.done)}</div>
+    </article>`;
+  }).join("");
+}
+
+function flowCard(t) {
+  const c = DATA.phaseColor[t.phase]; const s = ts(t.id); const st = s.status;
+  const dod = (DATA.dod[t.phase] || []).map(k => {
+    const on = !!s.dod[k];
+    return `<button class="di${on ? " on" : ""}" data-act="dod" data-id="${t.id}" data-k="${k}" aria-pressed="${on}">
+      <span class="cb">${on ? "✓" : ""}</span><span class="dl">${k}</span></button>`;
+  }).join("");
+  return `<div class="fcard${st === "done" ? " is-done" : ""}" data-id="${t.id}">
+    <div class="ftop"><span class="ftm" style="color:${c}">${t.id}</span>${statusChip(t.id)}</div>
+    <div class="ftx">${esc(t.text)}</div>
+    <div class="dod">${dod}</div>
+  </div>`;
+}
+
+function renderFlow() {
+  document.getElementById("rows").innerHTML = DATA.sprints.map(sp => {
+    const ts_ = bySprint[sp.id] || [];
+    const cols = ["Plan", "Design", "Develop", "Test", "Review"];
+    if (ts_.some(t => t.phase === "Launch")) cols.push("Launch");
+    const stages = cols.map(ph => {
+      const items = ts_.filter(t => t.phase === ph);
+      const body = items.length ? items.map(flowCard).join("") : '<div class="empty">—</div>';
+      return `<div class="col"><div class="ch"><span class="chip" style="color:${DATA.phaseColor[ph]};background:${DATA.phaseColor[ph]}1A">${ph.toUpperCase()}</span></div>${body}</div>`;
+    }).join("");
+    return `<article class="row" data-sprint="${sp.id}">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S${sp.id}</span><span class="sdate">${sp.dates}</span></div>
+        ${sp.ms ? `<div class="ms">&#9670; ${esc(sp.ms)}</div>` : ""}
+        <div class="goal">${esc(sp.goal)}</div>
+      </div>
+      <div class="stages" style="grid-template-columns:repeat(${cols.length},1fr)">${stages}</div>
+    </article>`;
+  }).join("");
+}
+
+function updateProgress() {
+  const total = DATA.tasks.length;
+  const done = DATA.tasks.filter(t => ts(t.id).status === "done").length;
+  const doing = DATA.tasks.filter(t => ts(t.id).status === "doing").length;
+  const review = DATA.tasks.filter(t => ts(t.id).status === "review").length;
+  document.getElementById("pfill").style.width = (done / total * 100).toFixed(1) + "%";
+  document.getElementById("ptext").textContent = `${done} / ${total} done`;
+  document.getElementById("ptext").title = `${done} done · ${review} in review · ${doing} doing`;
+}
+
+function renderLegend() {
+  const items = DATA.phases.map(p => `<span class="lg" style="color:${DATA.phaseColor[p]};background:${DATA.phaseColor[p]}1A">${p}</span>`).join("");
+  const ms = `<span class="lg" style="color:#92400E;background:#FEF3C7">Milestone</span>`;
+  document.getElementById("legend").innerHTML = items + ms + '<span class="hint">Click a task card for its step-by-step guide · click the status chip to cycle TO DO → DOING → REVIEW → DONE</span>';
+}
+
+function renderAll() { renderRail(); renderBoard(); renderFlow(); updateProgress(); }
+
+let view = "board";      // board | flow | task
+let lastList = "board";
+let currentTask = null;
+
+function showView(v) {
+  view = v;
+  document.getElementById("view-board").hidden = v !== "board";
+  document.getElementById("view-flow").hidden = v !== "flow";
+  document.getElementById("view-task").hidden = v !== "task";
+  if (v === "board" || v === "flow") lastList = v;
+  const tabView = v === "task" ? lastList : v;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === tabView));
+}
+
+function renderTask(id) {
+  const t = byId[id]; if (!t) return;
+  const sp = DATA.sprints[t.sprint - 1];
+  const g = (DATA.guides || {})[id] || {};
+  const s = ts(id);
+  const steps = (g.steps || []);
+  const stepsHtml = steps.map((raw, i) => {
+    const st = (typeof raw === "string") ? { t: raw } : raw;
+    const on = !!(s.steps && s.steps[i]);
+    return `<li class="step${on ? " on" : ""}">
+      <button class="sb" data-act="step" data-id="${id}" data-i="${i}" aria-pressed="${on}" title="Tick this step"><span class="cb">${on ? "✓" : ""}</span></button>
+      <span class="num">${i + 1}.</span>
+      <div class="sbody"><div class="stx">${md(st.t)}</div>${st.cmd ? `<div class="cmd">${esc(st.cmd)}</div>` : ""}</div>
+    </li>`;
+  }).join("");
+  const dod = (DATA.dod[t.phase] || []).map(k => `<span class="dodchip">${k}</span>`).join("");
+  document.getElementById("view-task").innerHTML = `<div class="detail">
+    <div class="dtop">
+      <button class="ghost" data-act="back">← Back to ${lastList === "flow" ? "Sprint Flow" : "Board"}</button>
+      <span class="crumb">S${t.sprint} · ${sp.dates}</span>
+      ${statusChip(id)}
+    </div>
+    <div class="dkicker">TASK ${t.id} · ${t.phase.toUpperCase()}</div>
+    <h2 class="dtitle">${esc(t.text)}</h2>
+    <div class="dgoal"><b>Sprint goal</b> — ${esc(sp.goal)}</div>
+    ${g.what ? `<div class="dwhat">${md(g.what)}</div>` : ""}
+    <div class="dsec">STEP BY STEP</div>
+    <ol class="steps">${stepsHtml || '<li class="step"><div class="sbody"><div class="stx">Tiada panduan lagi untuk task ni.</div></div></li>'}</ol>
+    <div class="callout"><b>Done when</b> · ${esc(sp.done)}</div>
+    <div class="dodline"><span class="dodlbl">DoD</span>${dod}</div>
+  </div>`;
+}
+
+function route() {
+  const h = location.hash.replace(/^#/, "");
+  if (h.indexOf("task-") === 0) {
+    const id = h.slice(5);
+    if (byId[id]) { currentTask = id; renderTask(id); showView("task"); return; }
+  }
+  currentTask = null;
+  if (h === "flow") showView("flow"); else showView("board");
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (el) {
+    const act = el.dataset.act, id = el.dataset.id;
+    if (act === "status") {
+      const t = ts(id); t.status = ORDER[(ORDER.indexOf(t.status) + 1) % ORDER.length]; save();
+      renderAll(); if (view === "task" && currentTask) renderTask(currentTask);
+      const b = document.querySelector(`[data-act="status"][data-id="${id}"]`); if (b) b.focus();
+    } else if (act === "dod") {
+      const t = ts(id); t.dod[el.dataset.k] = !t.dod[el.dataset.k]; save(); renderAll();
+    } else if (act === "step") {
+      const t = ts(id); const i = el.dataset.i; t.steps[i] = !t.steps[i]; save();
+      renderTask(id);
+      const nb = document.querySelector(`[data-act="step"][data-id="${id}"][data-i="${i}"]`); if (nb) nb.focus();
+    } else if (act === "back") {
+      location.hash = lastList;
+    } else if (act === "jump") {
+      const sp = el.dataset.sprint;
+      const target = (document.getElementById("view-flow").hidden ? document.getElementById("board") : document.getElementById("rows"))
+        .querySelector(`[data-sprint="${sp}"]`);
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); target.classList.add("flash"); setTimeout(() => target.classList.remove("flash"), 1200); }
+    }
+    return;
+  }
+  const card = e.target.closest("[data-id]");
+  if (card && (card.classList.contains("task") || card.classList.contains("fcard"))) {
+    location.hash = "task-" + card.dataset.id; return;
+  }
+  const tab = e.target.closest("[data-view]");
+  if (tab) { location.hash = tab.dataset.view; return; }
+  if (e.target.id === "reset") {
+    if (confirm("Reset all statuses, DoD checkboxes and step ticks?")) { ST = {}; save(); renderAll(); if (view === "task") renderTask(currentTask); }
+  }
+});
+
+window.addEventListener("hashchange", route);
+
+renderLegend();
+renderAll();
+route();
+</script>
+</body>
+</html>

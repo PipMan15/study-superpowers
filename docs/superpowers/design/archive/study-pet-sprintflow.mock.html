@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Study Pet — Sprint Flow</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#F7F5F1; overflow-x:hidden; }
+  body { font-family: Inter, sans-serif; color:#1F2430; -webkit-font-smoothing: antialiased; }
+  .page { width:100%; padding: 30px 40px 26px; }
+  .hero { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+  .kicker { font-family:'Space Mono', monospace; font-size:11px; font-weight:700; letter-spacing:2.4px; color:#8A91A0; text-transform:uppercase; margin-bottom:6px; }
+  h1 { font-size:44px; font-weight:800; letter-spacing:-1.2px; line-height:1.05; margin:0 0 8px; color:#1B1F2A; }
+  .sub { font-size:14px; color:#6A7286; margin:0; line-height:1.5; }
+  .brand { display:flex; align-items:center; gap:12px; padding-top:4px; }
+  .brand-name { font-size:15px; font-weight:700; }
+  .brand-sub { font-size:11px; color:#8A91A0; margin-top:2px; }
+  .note { display:flex; justify-content:space-between; align-items:center; margin: 8px 0 14px; }
+  .legend { display:flex; gap:7px; }
+  .lg { font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; letter-spacing:0.2px; }
+  .hint { font-size:11.5px; color:#8A91A0; }
+  .rows { display:flex; flex-direction:column; gap:10px; }
+  .row { display:flex; gap:14px; align-items:stretch; background:#FFFFFF; border:1px solid #E6E1D8; border-radius:16px; padding:12px 14px; }
+  .lead { width:262px; flex:none; }
+  .lead-top { display:flex; align-items:baseline; gap:8px; }
+  .sid { font-family:'Space Mono', monospace; font-size:21px; font-weight:700; color:#1B1F2A; }
+  .sdate { font-family:'Space Mono', monospace; font-size:10.5px; color:#8A91A0; }
+  .ms { display:inline-block; font-size:10px; font-weight:700; padding:3px 9px; border-radius:999px; background:#FEF3C7; color:#92400E; margin-top:6px; }
+  .goal { font-size:13.5px; font-weight:600; line-height:1.32; color:#1B1F2A; margin-top:8px; }
+  .stages { flex:1; display:grid; gap:8px; }
+  .col { border-left:1px solid #EFEAE1; padding-left:8px; }
+  .col:first-child { border-left:none; padding-left:0; }
+  .ch { margin-bottom:6px; }
+  .chip { font-family:'Space Mono', monospace; font-size:9px; font-weight:700; letter-spacing:1px; padding:3px 8px; border-radius:999px; }
+  .task { border:1px solid #EDE8DF; border-radius:8px; padding:5px 7px; margin-bottom:5px; background:#FCFBF8; }
+  .trow { display:flex; justify-content:space-between; align-items:center; margin-bottom:2px; }
+  .tm { font-family:'Space Mono', monospace; font-size:8.5px; font-weight:700; }
+  .st { font-family:'Space Mono', monospace; font-size:7.5px; font-weight:700; letter-spacing:0.6px; color:#7A8194; background:#EEF0F4; padding:2px 6px; border-radius:999px; }
+  .tx { font-size:10.5px; line-height:1.3; color:#2C3242; }
+  .dod { display:flex; gap:8px; margin-top:5px; }
+  .di { display:flex; align-items:center; gap:3px; }
+  .cb { display:inline-block; width:8px; height:8px; border:1px solid #B4BAC8; border-radius:2px; }
+  .dl { font-family:'Space Mono', monospace; font-size:7.5px; color:#8A91A0; }
+  .empty { height:30px; text-align:center; color:#C2C8D4; font-size:13px; padding-top:4px; }
+  .foot { margin-top:14px; font-family:'Space Mono', monospace; font-size:9.5px; color:#A3A9B8; }
+</style></head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <div class="kicker">study-superpowers · study pet</div>
+      <h1>Sprint Flow</h1>
+      <p class="sub">One week = one sprint = one full iteration · each task sits in its stage · Launch is a stage only when a week ships</p>
+    </div>
+    <div class="brand">
+      
+<svg class="mascot" width="58" height="58" viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="58" height="58" rx="14" fill="#EEF0FE"/>
+  <rect x="14" y="10" width="6" height="6" fill="#4F46E5"/>
+  <rect x="20" y="14" width="6" height="6" fill="#4F46E5"/>
+  <rect x="38" y="10" width="6" height="6" fill="#4F46E5"/>
+  <rect x="32" y="14" width="6" height="6" fill="#4F46E5"/>
+  <rect x="14" y="20" width="30" height="24" fill="#4F46E5"/>
+  <rect x="20" y="14" width="18" height="6" fill="#4F46E5"/>
+  <rect x="14" y="44" width="30" height="6" fill="#4F46E5"/>
+  <rect x="20" y="28" width="4" height="6" fill="#FFFFFF"/>
+  <rect x="34" y="28" width="4" height="6" fill="#FFFFFF"/>
+  <rect x="16" y="36" width="4" height="2" fill="#F9A8D4"/>
+  <rect x="38" y="36" width="4" height="2" fill="#F9A8D4"/>
+  <rect x="26" y="38" width="6" height="2" fill="#FFFFFF"/>
+</svg>
+
+      <div><div class="brand-name">Study Pet</div><div class="brand-sub">desktop companion</div></div>
+    </div>
+  </header>
+  <div class="note">
+    <div class="legend"><div class="lg" style="color:#4F46E5;background:#EEF0FE">Plan</div><div class="lg" style="color:#0891B2;background:#E0F5FA">Design</div><div class="lg" style="color:#16A34A;background:#E6F5EC">Develop</div><div class="lg" style="color:#D97706;background:#FDF1DF">Test</div><div class="lg" style="color:#7C3AED;background:#F1EAFE">Review</div><div class="lg" style="color:#DC2626;background:#FDE8E8">Launch</div></div>
+    <div class="hint">A dash (—) means the sprint has no work of that kind — normal, not a gap</div>
+  </div>
+  <section class="rows">
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S1</span><span class="sdate">29 Dec 2026 – 4 Jan 2027</span></div>
+        <div class="ms"><span>&#9670;</span> Stack decided</div>
+        <div class="goal">Pick the pet&#x27;s UI stack with evidence.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="task"><div class="trow"><div class="tm" style="color:#4F46E5">1.1</div><div class="st">TO DO</div></div><div class="tx">Spike UI stack A (PySide6): transparent window, sprite, bubble + 4 buttons</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">notes</span></span><span class="di"><span class="cb"></span><span class="dl">decision</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#4F46E5">1.2</div><div class="st">TO DO</div></div><div class="tx">Spike UI stack B (Go + Wails) — same acceptance</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">notes</span></span><span class="di"><span class="cb"></span><span class="dl">decision</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#4F46E5">1.3</div><div class="st">TO DO</div></div><div class="tx">Spike UI stack C (Flutter Windows) — same acceptance</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">notes</span></span><span class="di"><span class="cb"></span><span class="dl">decision</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#4F46E5">1.4</div><div class="st">TO DO</div></div><div class="tx">Bridge probe: on_skill_lifecycle, quiz block out, inject_message answer in</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">notes</span></span><span class="di"><span class="cb"></span><span class="dl">decision</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#4F46E5">1.5</div><div class="st">TO DO</div></div><div class="tx">Comparison table + stack decision; update design doc</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">notes</span></span><span class="di"><span class="cb"></span><span class="dl">decision</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S2</span><span class="sdate">5–11 Jan</span></div>
+        
+        <div class="goal">A local server and state file the pet can talk to.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">2.1</div><div class="st">TO DO</div></div><div class="tx">State module + tests (state.json: last_study_date, streak, mood, asleep)</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">2.2</div><div class="st">TO DO</div></div><div class="tx">Bridge HTTP server (GET /state, POST /answer) + tests</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">2.3</div><div class="st">TO DO</div></div><div class="tx">Wire bridge start into plugin register; fail open on port clash</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S3</span><span class="sdate">12–18 Jan</span></div>
+        
+        <div class="goal">A question travels agent → pet, and the clicked answer travels back.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="task"><div class="trow"><div class="tm" style="color:#0891B2">3.1</div><div class="st">TO DO</div></div><div class="tx">Quiz block schema + parse/strip tests</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">spec</span></span><span class="di"><span class="cb"></span><span class="dl">ok</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">3.2</div><div class="st">TO DO</div></div><div class="tx">active-recall skill: emit quiz block, every question a 4-option MCQ</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">3.3</div><div class="st">TO DO</div></div><div class="tx">pre_llm_call pet note · post_llm_call extract · inject_message answer</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">3.4</div><div class="st">TO DO</div></div><div class="tx">Round-trip test with fake pet (curl)</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S4</span><span class="sdate">19–25 Jan</span></div>
+        
+        <div class="goal">A transparent, always-on-top pet window that lives on the desktop.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">4.1</div><div class="st">TO DO</div></div><div class="tx">Pet window: frameless, transparent, always-on-top, draggable</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">4.2</div><div class="st">TO DO</div></div><div class="tx">Placeholder sprite + tray icon (show/hide/quit)</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">4.3</div><div class="st">TO DO</div></div><div class="tx">Start with Windows</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S5</span><span class="sdate">26 Jan – 1 Feb</span></div>
+        
+        <div class="goal">The pet shows the live question and posts the click.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">5.1</div><div class="st">TO DO</div></div><div class="tx">Poll /state; speech bubble with question + 4 buttons</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">5.2</div><div class="st">TO DO</div></div><div class="tx">Click → POST /answer; ignore double-click</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">5.3</div><div class="st">TO DO</div></div><div class="tx">Test: click reaches bridge, session receives answer</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S6</span><span class="sdate">2–8 Feb</span></div>
+        <div class="ms"><span>&#9670;</span> Quiz loop live</div>
+        <div class="goal">A whole quiz runs by clicking the pet — start to finish.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">6.1</div><div class="st">TO DO</div></div><div class="tx">End-to-end quiz loop: question → click → mark → next question</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">6.2</div><div class="st">TO DO</div></div><div class="tx">Fix defects; record demo run</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S7</span><span class="sdate">9–15 Feb</span></div>
+        
+        <div class="goal">The pet visibly reacts to right and wrong answers.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="task"><div class="trow"><div class="tm" style="color:#0891B2">7.1</div><div class="st">TO DO</div></div><div class="tx">Design mood sprites (idle / happy / sad) + bubble look</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">spec</span></span><span class="di"><span class="cb"></span><span class="dl">ok</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">7.2</div><div class="st">TO DO</div></div><div class="tx">Mood set on answer; reset to neutral at new session</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">7.3</div><div class="st">TO DO</div></div><div class="tx">Test: right → happy, wrong → sad, chat answer follows marking</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S8</span><span class="sdate">16–22 Feb</span></div>
+        
+        <div class="goal">Starting a study session wakes the pet.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">8.1</div><div class="st">TO DO</div></div><div class="tx">Wake on on_skill_lifecycle; update last_study_date + streak</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">8.2</div><div class="st">TO DO</div></div><div class="tx">Asleep → waking → idle transition</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">8.3</div><div class="st">TO DO</div></div><div class="tx">Test: skill load wakes a sleeping pet</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S9</span><span class="sdate">23 Feb – 1 Mar</span></div>
+        
+        <div class="goal">The pet sleeps after 3 quiet days; the streak is counted.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">9.1</div><div class="st">TO DO</div></div><div class="tx">Sleep rule (3 days without study) + streak counting</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">9.3</div><div class="st">TO DO</div></div><div class="tx">Asleep state shown on screen at startup</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">9.2</div><div class="st">TO DO</div></div><div class="tx">Fake-date tests: sleep boundaries, streak reset</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S10</span><span class="sdate">2–8 Mar</span></div>
+        <div class="ms"><span>&#9670;</span> M1 feature-complete</div>
+        <div class="goal">The pet can break without breaking the study session.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">10.1</div><div class="st">TO DO</div></div><div class="tx">Dismiss / 60 s timeout → question back to chat</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">10.3</div><div class="st">TO DO</div></div><div class="tx">Chat-typed answer counts; new session takes over</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">10.2</div><div class="st">TO DO</div></div><div class="tx">Pet absent / dead / port taken → chat works (regression tests)</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">10.4</div><div class="st">TO DO</div></div><div class="tx">Fallback tests + full test suite</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S11</span><span class="sdate">9–15 Mar</span></div>
+        
+        <div class="goal">A pet that feels good to live with every day.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">11.1</div><div class="st">TO DO</div></div><div class="tx">Sprite animation + bubble styling</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">11.2</div><div class="st">TO DO</div></div><div class="tx">Remember window position; settings (port, sleep days)</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S12</span><span class="sdate">16–22 Mar</span></div>
+        
+        <div class="goal">A stranger can install it from the README alone.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">12.1</div><div class="st">TO DO</div></div><div class="tx">README section: install, run, troubleshoot</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#16A34A">12.2</div><div class="st">TO DO</div></div><div class="tx">Declare pet-app install step in plugin docs</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">code</span></span><span class="di"><span class="cb"></span><span class="dl">test</span></span><span class="di"><span class="cb"></span><span class="dl">commit</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">12.3</div><div class="st">TO DO</div></div><div class="tx">Clean-profile install test</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S13</span><span class="sdate">23–29 Mar</span></div>
+        
+        <div class="goal">Prove M1 works — review, fix, check every goal.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(5, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="task"><div class="trow"><div class="tm" style="color:#D97706">13.2</div><div class="st">TO DO</div></div><div class="tx">QA checklist against M1 goals</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">passes</span></span></div></div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="task"><div class="trow"><div class="tm" style="color:#7C3AED">13.1</div><div class="st">TO DO</div></div><div class="tx">Code review pass + fixes</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">reviewed</span></span></div></div></div></div>
+    </article>
+    <article class="row">
+      <div class="lead">
+        <div class="lead-top"><span class="sid">S14</span><span class="sdate">30 Mar – 5 Apr</span></div>
+        <div class="ms"><span>&#9670;</span> LAUNCH · v0.2.0</div>
+        <div class="goal">v0.2.0 tagged and released.</div>
+      </div>
+      <div class="stages" style="grid-template-columns: repeat(6, 1fr)"><div class="col"><div class="ch"><span class="chip" style="color:#4F46E5;background:#EEF0FE">PLAN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#0891B2;background:#E0F5FA">DESIGN</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#16A34A;background:#E6F5EC">DEVELOP</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#D97706;background:#FDF1DF">TEST</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#7C3AED;background:#F1EAFE">REVIEW</span></div><div class="empty">—</div></div><div class="col"><div class="ch"><span class="chip" style="color:#DC2626;background:#FDE8E8">LAUNCH</span></div><div class="task"><div class="trow"><div class="tm" style="color:#DC2626">14.1</div><div class="st">TO DO</div></div><div class="tx">Bump version 0.2.0; tag v0.2.0</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">tag</span></span><span class="di"><span class="cb"></span><span class="dl">notes</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#DC2626">14.2</div><div class="st">TO DO</div></div><div class="tx">Release notes + demo GIF</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">tag</span></span><span class="di"><span class="cb"></span><span class="dl">notes</span></span></div></div><div class="task"><div class="trow"><div class="tm" style="color:#DC2626">14.3</div><div class="st">TO DO</div></div><div class="tx">Announce; merge design + plan PRs</div><div class="dod"><span class="di"><span class="cb"></span><span class="dl">tag</span></span><span class="di"><span class="cb"></span><span class="dl">notes</span></span></div></div></div></div>
+    </article></section>
+  <div class="foot">PAGE 2 OF THE ROADMAP DESIGN · one iteration per sprint · 14 weeks · 29 Dec 2026 → 5 Apr 2027</div>
+</div>
+</body></html>
