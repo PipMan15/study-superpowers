@@ -94,22 +94,37 @@ that make it possible (verified in Hermes 1.1.1):
 
 ### B. Where the pet UI runs — deferred to Sprint 1 research
 
-1. **Python + PySide6 (Qt) app**, plugin runs a small localhost HTTP bridge.
-   One language in the repo (Python). Frameless, transparent, always-on-top
-   window works on Windows; GIF / PNG-frame animation. Cost: ~200–300 MB
-   PySide6 dependency.
-2. **Electron or Tauri app** + the same bridge. Best-looking animation
-   (CSS / Lottie / Spine). Cost: a second toolchain (Node, or Rust for Tauri),
-   installer packaging, heavier to ship.
-3. **No new app**: a page served by the Hermes dashboard, opened in a small
+Candidates (size figures are estimates; sprint 1 measures them):
+
+1. **Python + PySide6 (Qt)**, plugin runs a small localhost HTTP bridge. Same
+   language as the plugin; frameless, transparent, always-on-top window works
+   on Windows; GIF / PNG-frame animation. Cost: the wheels alone are 82 MB
+   (PySide6-Essentials) + 40 MB (PySide6-Addons) to download — ~300 MB
+   installed.
+2. **Go + Wails** — HTML/CSS UI in the system WebView2 (already on Windows
+   11); single .exe around 10–15 MB; frameless/transparent window supported;
+   Go is quick to learn. Cost: Go toolchain and some JS/CSS for the UI.
+3. **Rust + Tauri** — the same WebView2 idea, smallest binary (~5–10 MB); but
+   Rust is a steep learning curve for a 14-week solo part-time build.
+4. **C# + WPF on .NET** — Windows-native; transparency, always-on-top and
+   tray icon are all standard; self-contained publish ~60–70 MB, or a few MB
+   if the .NET runtime is installed.
+5. **Flutter Windows desktop** — the user already builds with Flutter (FYP);
+   ~20–40 MB build; transparency/always-on-top needs a window-manager plugin
+   and some fiddling.
+6. **Electron** — HTML/CSS UI, easiest visuals; ~150–250 MB per app, the same
+   size league as PySide6.
+7. **No new app** — a page served by the Hermes dashboard, opened in a small
    browser window. Least work; but no true transparency or always-on-top —
    weakest "desktop companion" feel.
 
-**Sprint 1 is the research sprint**: a small spike of each candidate
-(transparent always-on-top window with a sprite and a speech bubble showing a
-question with four buttons; timebox 2–3 days total), a test of the Hermes
-bridge half (question → pet → answer → agent), and a short comparison with a
-decision. **Default if the research is inconclusive: option 1 (PySide6).**
+**Sprint 1 is the research sprint**: a small spike of the top candidates (at
+most 3, chosen for the user's existing skills and the size constraint) — a
+transparent always-on-top window with a sprite and a speech bubble showing a
+question with four buttons, measuring time-to-first-window, build size and
+install steps; plus a test of the Hermes bridge half (question → pet → answer
+→ agent), and a short comparison with a decision. **Default if the research
+is inconclusive: the lightest candidate that passes the spike.**
 
 ### C. How a question reaches the pet — decided (shape)
 
